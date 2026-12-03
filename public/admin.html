@@ -100,7 +100,7 @@ tr.click{cursor:pointer}
 .f{display:flex;flex-direction:column;gap:4px}
 .f label{color:var(--muted);font-size:12.5px}
 .f .sub{color:var(--dim);font-size:12px}
-input[type=text],input[type=number],input[type=password],input[type=email],select,textarea{
+input[type=text],input[type=number],input[type=password],input[type=email],input[type=date],select,textarea{
   background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;min-width:0;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
 textarea{resize:vertical;min-height:80px}
@@ -313,7 +313,7 @@ function entrar(p) {
   $("#login").style.display = "none"; $("#app").classList.add("on");
   $("#srvName").textContent = p.serverName;
   if (p.usingServerKey) toast("adminKey não definida: o painel está usando a serverKey. Defina uma chave separada em Configuração.", "warn", 9000);
-  renderNav(); route();
+  renderNav(); route(); atualizarBadgeDenuncias();
   const hb = async () => { try { const x = await api("/ping", { silent: true }); $("#hb").className = ""; $("#srvTime").textContent = new Date(x.time * 1000).toLocaleTimeString("pt-BR"); } catch { $("#hb").className = "off"; } };
   hb(); S.timers.push(setInterval(hb, 15000));
 }
@@ -321,7 +321,7 @@ if (S.key) api("/ping", { silent: true }).then(entrar).catch(() => doLogout());
 
 /* ═══════════════════════════════ nav / router ═══════════════════════════════ */
 const NAV = [
-["Operação", [["overview", "Visão geral"], ["players", "Jogadores"], ["coins", "Moedas"], ["bans", "Banimentos"], ["servers", "Servidores"], ["push", "Push"], ["quests", "Missões"]]],
+["Operação", [["overview", "Visão geral"], ["players", "Jogadores"], ["coins", "Moedas"], ["bans", "Banimentos"], ["denuncias", "Denúncias"], ["servers", "Servidores"], ["push", "Push"], ["quests", "Missões"]]],
 ["Loja", [["orders","Pedidos"], ["reports","Relatórios"], ["skins","Skins"], ["roulette","Roleta"],
              ["packages","Pacotes DC"], ["popups","Pop-ups"]]],
 ["Sistema", [["config", "Configuração"], ["logs", "Logs"], ["audit", "Auditoria"]]],
@@ -2856,6 +2856,169 @@ VIEWS.logs = async function () {
   S.es.onopen = () => { const s = $("#lstate"); if (s) { s.className = "tag ok"; s.textContent = "conectado"; } };
 };
 
+/* ═══════════════════════════════ DENÚNCIAS ═══════════════════════════════ */
+const DEN_STATUS = { open: ["aberta", "danger"], reviewed: ["revisada", "info"], dismissed: ["descartada", ""], actioned: ["punida", "ok"] };
+const denStatusTag = (s) => { const [l, c] = DEN_STATUS[s] || [s, ""]; return `<span class="tag ${c}">${esc(l)}</span>`; };
+let DEN_REASONS = {};
+const denMotivo = (c) => `<span class="tag gold">${esc(DEN_REASONS[c] || c)}</span>`;
+async function atualizarBadgeDenuncias(meta) {
+  try {
+    meta = meta || await api("/player-reports/meta", { silent: true });
+    const a = $('#nav a[data-nav="denuncias"]'); if (!a) return;
+    a.querySelector(".n")?.remove();
+    if (meta.counts.open > 0) a.insertAdjacentHTML("beforeend", `<span class="n">${fmtN(meta.counts.open)}</span>`);
+  } catch { /* painel antigo sem a rota */ }
+}
+
+VIEWS.denuncias = async function (tab = "lista", arg) {
+  const meta = await api("/player-reports/meta");
+  DEN_REASONS = Object.fromEntries(meta.reasons.map((r) => [r.code, r.label]));
+  atualizarBadgeDenuncias(meta);
+  const st = { status: "open", reason: "", reported: "", reporter: "", server: "", from: "", to: "", offset: 0, limit: 50 };
+  if (tab === "lista" && arg) { st.reported = decodeURIComponent(arg); st.status = "all"; }
+  if (tab === "jogadores") st.status = "all";
+  const qs = () => `status=${st.status}&reason=${st.reason}&reported=${encodeURIComponent(st.reported)}&reporter=${encodeURIComponent(st.reporter)}&server=${encodeURIComponent(st.server)}&from=${st.from}&to=${st.to}&limit=${st.limit}&offset=${st.offset}`;
+  const c = meta.counts;
+
+  setMain(`
+  <div class="top"><div><h1>Denúncias</h1><p>Enviadas pela tela de morte quando o jogador foi morto por outro jogador. ${fmtN(meta.last24h)} nas últimas 24h.</p></div>
+    <div class="row"><button class="btn" data-act="reload">Atualizar</button></div></div>
+  <div class="grid g4">
+    ${stat("Abertas", fmtN(c.open), "aguardando análise", c.open ? "danger" : "")}
+    ${stat("Revisadas", fmtN(c.reviewed), "sem ação necessária", "info")}
+    ${stat("Descartadas", fmtN(c.dismissed), "improcedentes")}
+    ${stat("Punidas", fmtN(c.actioned), "ban ou outra ação", "ok")}
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="ph"><h2>Abertas por motivo</h2></div>
+    ${hbars(meta.reasons.map((r) => ({ l: r.label, n: meta.openByReason[r.code] || 0 })), "l", "n")}</div>
+  <div class="tabs" style="margin-top:18px">
+    <button class="${tab === "lista" ? "on" : ""}" data-act="dtab" data-tab="lista">Denúncias</button>
+    <button class="${tab === "jogadores" ? "on" : ""}" data-act="dtab" data-tab="jogadores">Mais denunciados</button></div>
+  <div class="row" style="margin-bottom:12px">
+    <select id="dstatus" class="sm"><option value="all">Todo status</option>${Object.entries(DEN_STATUS).map(([k, [l]]) => `<option value="${k}" ${st.status === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <select id="dreason" class="sm"><option value="">Todo motivo</option>${meta.reasons.map((r) => `<option value="${r.code}">${esc(r.label)}</option>`).join("")}</select>
+    <input type="text" id="dreported" class="sm" placeholder="denunciado (id ou nick)" style="width:190px" value="${esc(st.reported)}">
+    ${tab === "lista" ? `<input type="text" id="dreporter" class="sm" placeholder="denunciante (id ou nick)" style="width:190px">` : ""}
+    <select id="dserver" class="sm"><option value="">Todo servidor</option>${meta.servers.map((s) => `<option>${esc(s)}</option>`).join("")}</select>
+    <label class="hint">de</label><input type="date" id="dfrom" class="sm"><label class="hint">até</label><input type="date" id="dto" class="sm">
+  </div>
+  <div id="dlist"></div>`);
+  if (st.status === "all") $("#dstatus").value = "all";
+
+  async function loadLista() {
+    const r = await api(`/player-reports?${qs()}`);
+    S._den = new Map(r.rows.map((x) => [String(x.id), x]));
+    $("#dlist").innerHTML = table([
+      { h: "Quando", f: (d) => `${fmtDT(d.created_at)}<br><span class="hint">${ago(d.created_at)} atrás</span>` },
+      { h: "Denunciado", f: (d) => `${playerLink(d.reported_id, d.reported_name)} ${d.reported_banned ? '<span class="tag danger">banido</span>' : ""}` },
+      { h: "Motivo", f: (d) => denMotivo(d.reason) },
+      { h: "Comentário", f: (d) => d.comment ? `<span title="${esc(d.comment)}" style="display:inline-block;max-width:260px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle">${esc(d.comment)}</span>` : '<span class="hint">—</span>' },
+      { h: "Denunciante", f: (d) => playerLink(d.reporter_id, d.reporter_name) },
+      { h: "Arma", f: (d) => `${esc(d.weapon || "—")}${d.distance != null ? ` <span class="hint">${fmtDec(d.distance, 0)} m</span>` : ""}` },
+      { h: "Servidor", f: (d) => `<span class="mono">${esc(d.server_name || d.server_id)}</span>` },
+      { h: "Status", f: (d) => denStatusTag(d.status) + (d.admin_note ? ` <span class="hint" title="${esc(d.admin_note)}">nota</span>` : "") },
+      { h: "", f: (d) => `<button class="btn sm" data-act="dopen" data-id="${d.id}">Abrir</button>` },
+    ], r.rows, { empty: "Nenhuma denúncia com esses filtros." }) + pager(r.total, st.limit, st.offset, "dpage");
+    bindActions($("#dlist"));
+  }
+
+  async function loadJogadores() {
+    const r = await api(`/player-reports/players?${qs()}`);
+    S._denP = new Map(r.rows.map((x) => [String(x.reported_id), x]));
+    $("#dlist").innerHTML = table([
+      { h: "Jogador", f: (p) => `${playerLink(p.reported_id, p.reported_name)} ${p.banned ? '<span class="tag danger">banido</span>' : ""}` },
+      { h: "Abertas", f: (p) => p.open ? `<b style="color:var(--danger)">${fmtN(p.open)}</b>` : "0", num: true },
+      { h: "Total", f: (p) => fmtN(p.total), num: true },
+      { h: "Denunciantes", f: (p) => fmtN(p.reporters), num: true },
+      { h: "Por motivo", f: (p) => Object.entries(p.byReason).filter(([, n]) => n > 0).map(([k, n]) => `<span class="tag">${esc(DEN_REASONS[k] || k)} ${n}</span>`).join(" ") },
+      { h: "Última", f: (p) => `${ago(p.last_at)} atrás` },
+      { h: "", f: (p) => `<button class="btn sm" data-act="dver" data-id="${p.reported_id}">Ver denúncias</button>
+          ${p.open ? `<button class="btn sm" data-act="dresolve" data-id="${p.reported_id}">Resolver abertas</button>` : ""}
+          ${p.banned ? "" : `<button class="btn sm d" data-act="dban" data-id="${p.reported_id}">Banir</button>`}` },
+    ], r.rows, { empty: "Ninguém denunciado com esses filtros." }) + pager(r.total, st.limit, st.offset, "dpage");
+    bindActions($("#dlist"));
+  }
+
+  const load = () => (tab === "jogadores" ? loadJogadores() : loadLista());
+  let t = null;
+  const filtrar = (k, v) => { st[k] = v; st.offset = 0; clearTimeout(t); t = setTimeout(load, 250); };
+  $("#dstatus").onchange = (e) => filtrar("status", e.target.value);
+  $("#dreason").onchange = (e) => filtrar("reason", e.target.value);
+  $("#dreported").oninput = (e) => filtrar("reported", e.target.value.trim());
+  if ($("#dreporter")) $("#dreporter").oninput = (e) => filtrar("reporter", e.target.value.trim());
+  $("#dserver").onchange = (e) => filtrar("server", e.target.value);
+  $("#dfrom").onchange = (e) => filtrar("from", e.target.value);
+  $("#dto").onchange = (e) => filtrar("to", e.target.value);
+
+  const recarregar = () => route();
+  ACTIONS.reload = recarregar;
+  ACTIONS.dtab = (d) => goto(`#/denuncias/${d.tab}`);
+  ACTIONS.dpage = (d) => { st.offset = Number(d.offset); load(); };
+  ACTIONS.dver = (d) => goto(`#/denuncias/lista/${d.id}`);
+
+  async function banir(id, nome) {
+    const motivo = await confirmar("Banir jogador", `Bane <b>${esc(nome || id)}</b> (conta e dispositivos conhecidos) e marca as denúncias abertas contra ele como <b>punidas</b>.`,
+      { danger: true, okLabel: "Banir", campo: { label: "Motivo do ban", value: "Denúncias de jogadores" } });
+    if (motivo === null) return false;
+    await api("/bans", { method: "POST", body: { playerId: Number(id), reason: motivo } });
+    await api(`/player-reports/player/${id}/resolve`, { method: "POST", body: { status: "actioned", note: `Banido pelo painel: ${motivo}` } });
+    toast("Jogador banido e denúncias marcadas como punidas.");
+    return true;
+  }
+  ACTIONS.dban = async (d) => { const p = S._denP?.get(String(d.id)); if (await banir(d.id, p?.reported_name)) recarregar(); };
+
+  ACTIONS.dresolve = (d) => {
+    const p = S._denP?.get(String(d.id));
+    const box = modal(`<h2>Resolver denúncias abertas</h2>
+      <p class="hint" style="margin:0 0 12px">${fmtN(p?.open || 0)} denúncia(s) aberta(s) contra <b>${esc(p?.reported_name || d.id)}</b>.</p>
+      <div class="f"><label>Novo status</label><select id="rsStatus"><option value="reviewed">Revisada (sem ação)</option><option value="dismissed">Descartada (improcedente)</option><option value="actioned">Punida</option></select></div>
+      <div class="f" style="margin-top:10px"><label>Nota (opcional)</label><textarea id="rsNote" maxlength="500"></textarea></div>
+      <div class="acts"><button class="btn" id="rsNo">Cancelar</button><button class="btn p" id="rsYes">Aplicar</button></div>`);
+    $("#rsNo", box).onclick = closeModal;
+    $("#rsYes", box).onclick = async () => {
+      const r = await api(`/player-reports/player/${d.id}/resolve`, { method: "POST", body: { status: $("#rsStatus", box).value, note: $("#rsNote", box).value.trim() || null } });
+      closeModal(); toast(`${r.changed} denúncia(s) atualizada(s).`); recarregar();
+    };
+  };
+
+  ACTIONS.dopen = (d) => {
+    const x = S._den?.get(String(d.id)); if (!x) return;
+    const box = modal(`<h2>Denúncia #${x.id} ${denStatusTag(x.status)}</h2>
+      <dl class="kv">
+        <dt>Quando</dt><dd>${fmtDT(x.created_at)}${x.death_at ? ` <span class="hint">(morte ${fmtDT(x.death_at)})</span>` : ""}</dd>
+        <dt>Denunciado</dt><dd>${playerLink(x.reported_id, x.reported_name)} ${x.reported_banned ? '<span class="tag danger">banido</span>' : ""}</dd>
+        <dt>Denunciante</dt><dd>${playerLink(x.reporter_id, x.reporter_name)}</dd>
+        <dt>Motivo</dt><dd>${denMotivo(x.reason)}</dd>
+        <dt>Comentário</dt><dd style="white-space:pre-wrap;word-break:break-word">${x.comment ? esc(x.comment) : '<span class="hint">—</span>'}</dd>
+        <dt>Arma</dt><dd>${esc(x.weapon || "—")}${x.distance != null ? ` · ${fmtDec(x.distance, 1)} m` : ""}</dd>
+        <dt>Servidor</dt><dd class="mono">${esc(x.server_name || "")} ${esc(x.server_id)}</dd>
+        ${x.reviewed_at ? `<dt>Revisão</dt><dd>${fmtDT(x.reviewed_at)} · ${esc(x.reviewed_by || "")}</dd>` : ""}
+      </dl>
+      <div class="f" style="margin-top:14px"><label>Nota do admin</label><textarea id="dnNote" maxlength="500">${esc(x.admin_note || "")}</textarea></div>
+      <div class="row" style="margin-top:14px">
+        ${Object.entries(DEN_STATUS).map(([k, [l]]) => `<button class="btn sm ${k === x.status ? "p" : ""}" data-st="${k}">${l}</button>`).join("")}
+        <span style="flex:1"></span>
+        <a class="btn sm" href="#/players/${x.reported_id}">Ver jogador</a>
+        <a class="btn sm" href="#/denuncias/lista/${x.reported_id}">Todas contra ele</a>
+        ${x.reported_banned ? "" : `<button class="btn sm d" id="dnBan">Banir</button>`}
+      </div>
+      <div class="acts"><button class="btn" id="dnClose">Fechar</button><button class="btn p" id="dnSave">Salvar nota</button></div>`, { wide: true });
+    const salvar = async (status) => {
+      const body = { note: $("#dnNote", box).value.trim() || null };
+      if (status) body.status = status;
+      await api(`/player-reports/${x.id}`, { method: "PATCH", body });
+      closeModal(); toast("Denúncia atualizada."); load(); atualizarBadgeDenuncias();
+    };
+    $$("[data-st]", box).forEach((b) => b.onclick = () => salvar(b.dataset.st));
+    $("#dnSave", box).onclick = () => salvar(null);
+    $("#dnClose", box).onclick = closeModal;
+    const bb = $("#dnBan", box);
+    if (bb) bb.onclick = async () => { closeModal(); if (await banir(x.reported_id, x.reported_name)) recarregar(); };
+  };
+
+  await load();
+};
+
 /* ═══════════════════════════════ AUDITORIA ═══════════════════════════════ */
 VIEWS.audit = async function () {
   const st = { action: "", target: "", offset: 0, limit: 100 };
@@ -2869,7 +3032,7 @@ VIEWS.audit = async function () {
     bindActions($("#alist"));
   }
   setMain(`<div class="top"><div><h1>Auditoria</h1><p>Tudo que foi feito por este painel: quem, quando, em quem.</p></div>
-    <div class="row"><select id="aact" class="sm"><option value="">Toda ação</option>${["player", "coins", "ban", "server", "order", "skins", "roulette", "packages", "quests", "config", "push", "play"].map((a) => `<option>${a}</option>`).join("")}</select><input type="text" id="atgt" class="sm" placeholder="alvo (playerId, orderId…)" style="width:200px"></div></div><div id="alist"></div>`);
+    <div class="row"><select id="aact" class="sm"><option value="">Toda ação</option>${["player", "coins", "ban", "reports", "server", "order", "skins", "roulette", "packages", "quests", "config", "push", "play"].map((a) => `<option>${a}</option>`).join("")}</select><input type="text" id="atgt" class="sm" placeholder="alvo (playerId, orderId…)" style="width:200px"></div></div><div id="alist"></div>`);
   $("#aact").onchange = (e) => { st.action = e.target.value; st.offset = 0; load(); };
   $("#atgt").oninput = () => { st.target = $("#atgt").value.trim(); st.offset = 0; load(); };
   ACTIONS.page = (d) => { st.offset = Number(d.offset); load(); };

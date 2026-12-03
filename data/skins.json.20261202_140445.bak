@@ -1,0 +1,1705 @@
+{
+  "skins": [
+    {
+      "skinId": 1101,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1102,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1104,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1105,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1106,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1107,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1108,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1109,
+      "price": 420,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1110,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1112,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1113,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1124,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1126,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1128,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1129,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1131,
+      "price": 40,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1132,
+      "price": 40,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1134,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1135,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1136,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1137,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1138,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1139,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1140,
+      "price": 420,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1141,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1142,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1143,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1144,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1145,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1146,
+      "price": 420,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1147,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1148,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1149,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1150,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1151,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1152,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1153,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1154,
+      "price": 120,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1155,
+      "price": 260,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:head"
+    },
+    {
+      "skinId": 1201,
+      "price": 80,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1202,
+      "price": 30,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1203,
+      "price": 30,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1204,
+      "price": 160,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1205,
+      "price": 160,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1206,
+      "price": 30,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1208,
+      "price": 160,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1211,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1212,
+      "price": 80,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1213,
+      "price": 80,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1214,
+      "price": 30,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1215,
+      "price": 280,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1217,
+      "price": 160,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:face"
+    },
+    {
+      "skinId": 1301,
+      "price": 300,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1302,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1303,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1304,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1305,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1306,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1307,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1308,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1309,
+      "price": 520,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1310,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1311,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1312,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1313,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1316,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1318,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1319,
+      "price": 50,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1320,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1321,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1322,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1323,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1324,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1325,
+      "price": 50,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1326,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1328,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1329,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1330,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1332,
+      "price": 50,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1334,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1335,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1336,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1337,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1338,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1339,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1340,
+      "price": 520,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1341,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1342,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1343,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1344,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1345,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1346,
+      "price": 520,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1347,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1348,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1349,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1350,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1351,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1352,
+      "price": 300,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1353,
+      "price": 150,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1354,
+      "price": 150,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1355,
+      "price": 260,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shirt"
+    },
+    {
+      "skinId": 1401,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1402,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1403,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1404,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1405,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1406,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1407,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1408,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1409,
+      "price": 350,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1410,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1411,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1413,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1416,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1418,
+      "price": 200,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1419,
+      "price": 35,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1420,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1421,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1422,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1423,
+      "price": 35,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1424,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1425,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1426,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1427,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1428,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1429,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1431,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1432,
+      "price": 35,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1434,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1435,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1436,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1437,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1438,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1439,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1440,
+      "price": 350,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1442,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1443,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1444,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1445,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1446,
+      "price": 350,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1447,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1449,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1450,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1451,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1452,
+      "price": 200,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1453,
+      "price": 100,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1454,
+      "price": 100,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1455,
+      "price": 260,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:pants"
+    },
+    {
+      "skinId": 1501,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1502,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1503,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1504,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1505,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1506,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1507,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1508,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1509,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1510,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1511,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1512,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1513,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1516,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1518,
+      "price": 140,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1519,
+      "price": 25,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1520,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1521,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1522,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1523,
+      "price": 25,
+      "currency": "DS",
+      "available": true,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1524,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1525,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1526,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1527,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1528,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1529,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1530,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1531,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1532,
+      "price": 25,
+      "currency": "DS",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1533,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1534,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1535,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1536,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1537,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1538,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1539,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1540,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1541,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1542,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1543,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1544,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1545,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1546,
+      "price": 240,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1547,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1548,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1549,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1550,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1551,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1552,
+      "price": 140,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1553,
+      "price": 70,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1554,
+      "price": 70,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 1555,
+      "price": 260,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "character:shoes"
+    },
+    {
+      "skinId": 2001,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2002,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2003,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2004,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2005,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2006,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2007,
+      "price": 440,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "weapon:AK47"
+    },
+    {
+      "skinId": 2008,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE-CACA"
+    },
+    {
+      "skinId": 2009,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE-CACA"
+    },
+    {
+      "skinId": 2010,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE-CACA"
+    },
+    {
+      "skinId": 2011,
+      "price": 460,
+      "currency": "DC",
+      "available": false,
+      "slotKey": "weapon:RIFLE-CACA"
+    },
+    {
+      "skinId": 2012,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE-CACA"
+    },
+    {
+      "skinId": 2013,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE-CACA"
+    },
+    {
+      "skinId": 2014,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:SMG"
+    },
+    {
+      "skinId": 2015,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:DESERT"
+    },
+    {
+      "skinId": 2016,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE_T4"
+    },
+    {
+      "skinId": 2017,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE_T4"
+    },
+    {
+      "skinId": 2018,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE_T4"
+    },
+    {
+      "skinId": 2019,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE_T4"
+    },
+    {
+      "skinId": 2020,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "weapon:RIFLE_T4"
+    },
+    {
+      "skinId": 3001,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:FORNALHA"
+    },
+    {
+      "skinId": 3002,
+      "price": 180,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:FORNALHA"
+    },
+    {
+      "skinId": 3003,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:FORNALHA"
+    },
+    {
+      "skinId": 3004,
+      "price": 40,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:FORNALHA"
+    },
+    {
+      "skinId": 3005,
+      "price": 100,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:FORNALHA"
+    },
+    {
+      "skinId": 3009,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:PORTA_NIVEL_3"
+    },
+    {
+      "skinId": 3010,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:PORTA_NIVEL_3"
+    },
+    {
+      "skinId": 3012,
+      "price": 300,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:PORTA_NIVEL_3"
+    },
+    {
+      "skinId": 3013,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3014,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3015,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3016,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3017,
+      "price": 300,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3018,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3019,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3020,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3021,
+      "price": 300,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3022,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3023,
+      "price": 60,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3024,
+      "price": 80,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3025,
+      "price": 240,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:BAUGRANDE"
+    },
+    {
+      "skinId": 3029,
+      "price": 120,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:PORTA_DUPLA_NIVEL_3"
+    },
+    {
+      "skinId": 3030,
+      "price": 300,
+      "currency": "DC",
+      "available": true,
+      "slotKey": "object:PORTA_DUPLA_NIVEL_3"
+    }
+  ]
+}

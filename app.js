@@ -14,6 +14,7 @@ const {
   bloquearMercadoPagoNaPlayStore,
 } = require("./shop-google");
 const { iniciarReconciliacao } = require("./shop-reconcile");
+const { DbBackup } = require("./db-backup");
 const { PlayWatcher } = require("./play-watcher");
 
 const { ShopStore, registrarRotasLoja, iniciarJobsDaLoja,
@@ -107,6 +108,10 @@ function validateTypes(spec, body) {
 }
 function onCredited(playerId, totalDC, balanceDC, orderId) {
   logger.info(`[Loja] ${playerId} creditado: +${totalDC} DC (saldo ${balanceDC}) ref=${orderId}`);
+  // Backup do banco a cada compra real (ajustes manuais do admin usam ref "admin")
+  if (orderId !== "admin") {
+    try { dbBackup.request(orderId); } catch (err) { logger.error(`[Backup] ${err.message}`); }
+  }
 }
 // ===== LOGGER =====
 
@@ -1959,6 +1964,7 @@ try {
 const logger = new Logger(config.logLevel);
 const store = new DataStore(config);
 const authStore = new AuthStore(config, logger);
+const dbBackup = new DbBackup(authStore.db, logger, config.dbBackup);
 const banStore = new BanStore(config, logger);
 const rateLimiter = new RateLimiter(config, logger);
 rateLimiter.ipCompartilhado = (ip) => banStore.ipCompartilhado(ip);
@@ -2230,6 +2236,19 @@ app.use("/shop/dc/checkout", jwtAuth, bloquearMercadoPagoNaPlayStore(config, log
 const { QuestStore, registrarRotasMissoes } = require("./quests");
 const questStore = new QuestStore(authStore.db, config, logger, authStore);
 registrarRotasMissoes(app, { logger, questStore, store, serverAuth, jwtAuth, rateLimiter });
+
+// Ranking global (kills/mortes/headshots do servidor de partida + nível + tempo de jogo).
+const { RankingStore, registrarRotasRanking } = require("./ranking");
+const rankingStore = new RankingStore(authStore.db, {
+  logger,
+  isBanned: (playerId) => !!banStore.isPlayerBanned(playerId),
+});
+registrarRotasRanking(app, { logger, rankingStore, serverAuth, jwtAuth, rateLimiter, servidorConta: servidorGanhaXp });
+
+// Denúncias de jogadores (tela de morte → servidor de partida → master).
+const { PlayerReportStore, registrarRotasDenuncias } = require("./player-reports");
+const reportStore = new PlayerReportStore(authStore.db, { logger });
+registrarRotasDenuncias(app, { logger, reportStore, serverAuth, store });
 setInterval(() => questStore.cleanup(), 6 * 3600 * 1000).unref();
 
 registrarRotasLoja(app, {
@@ -4015,7 +4034,7 @@ registrarRotasRoleta(app, { logger, rouletteStore, jwtAuth, serverAuth, rateLimi
 registrarRotasAdmin(app, {
   config, logger, store, authStore, banStore, pushStore, fcm,
   shopStore, googleShop, skinCatalog, playWatcher,
-  rateLimiter, encerrarAcesso, onCredited, rouletteStore, questStore,
+  rateLimiter, encerrarAcesso, onCredited, rouletteStore, questStore, reportStore,
 });
 
 // ===== BACKGROUND JOBS =====

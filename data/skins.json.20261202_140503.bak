@@ -1,0 +1,1948 @@
+{
+    "skins": [
+        {
+            "skinId": 1101,
+            "name": "Cabeça de Motoqueiro",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1102,
+            "name": "Cabeça de Executivo",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1104,
+            "name": "Cabeça de Criminoso",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1105,
+            "name": "Cabeça de Andarilho",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1106,
+            "name": "Cabeça de Caçador",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1107,
+            "name": "Cabeça de Ilhéu",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1108,
+            "name": "Cabeça de Repórter",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1109,
+            "name": "Cabeça de Tropa de Choque",
+            "price": 420,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1110,
+            "name": "Cabeça de Xerife Sobrevivente",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1112,
+            "name": "Cabeça de Adolescente",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1113,
+            "name": "Cabeça de Errante",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1124,
+            "name": "Cabeça de Alpinista de Obra",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1126,
+            "name": "Cabeça de Mecânico",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1128,
+            "name": "Cabeça de Operário",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1129,
+            "name": "Cabeça de Engenheiro",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1131,
+            "name": "Cabeça de Fazendeiro",
+            "price": 40,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1132,
+            "name": "Cabeça de Fazendeiro Veterano",
+            "price": 40,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1134,
+            "name": "Cabeça de Fora da Lei",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1135,
+            "name": "Cabeça de Banqueiro",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1136,
+            "name": "Cabeça de Cowboy",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1137,
+            "name": "Cabeça de Pistoleiro",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1138,
+            "name": "Cabeça de Xerife",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1139,
+            "name": "Cabeça de Bandido",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1140,
+            "name": "Cabeça de Capitão",
+            "price": 420,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1141,
+            "name": "Cabeça de Garimpeiro",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1142,
+            "name": "Cabeça de Garimpeiro Veterano",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1143,
+            "name": "Cabeça de Caçador da Fronteira",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1144,
+            "name": "Cabeça de Vaqueiro",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1145,
+            "name": "Cabeça de Bandoleiro",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1146,
+            "name": "Cabeça de Chefe Tribal",
+            "price": 420,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1147,
+            "name": "Cabeça de Guerreiro Tribal",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1148,
+            "name": "Cabeça de Guerreiro da Lua",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1149,
+            "name": "Cabeça de Guerreiro do Lobo",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1150,
+            "name": "Cabeça de Padre",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1151,
+            "name": "Cabeça de Mascate",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1152,
+            "name": "Cabeça de Cavalaria",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1153,
+            "name": "Cabeça de Capanga",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1154,
+            "name": "Cabeça de Brutamontes",
+            "price": 120,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1155,
+            "name": "Cabeça de Zé Pilantra",
+            "price": 260,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1201,
+            "name": "Óculos Clássico",
+            "price": 80,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1202,
+            "name": "Óculos Redondo",
+            "price": 30,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1203,
+            "name": "Óculos de Proteção",
+            "price": 30,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1204,
+            "name": "Óculos Escuros",
+            "price": 160,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1205,
+            "name": "Óculos de Segurança",
+            "price": 160,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1206,
+            "name": "Óculos de Engenheiro",
+            "price": 30,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1208,
+            "name": "Tapa-Olho",
+            "price": 160,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1211,
+            "name": "Máscara Facial I",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1212,
+            "name": "Máscara Facial II",
+            "price": 80,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1213,
+            "name": "Máscara Facial III",
+            "price": 80,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1214,
+            "name": "Máscara de Pano",
+            "price": 30,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1215,
+            "name": "Máscara de Hóquei",
+            "price": 280,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1217,
+            "name": "Máscara de Soldador",
+            "price": 160,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1301,
+            "name": "Camisa de Motoqueiro",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1302,
+            "name": "Camisa de Executivo",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1303,
+            "name": "Camisa de Descolado",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1304,
+            "name": "Camisa de Criminoso",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1305,
+            "name": "Camisa de Andarilho",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1306,
+            "name": "Camisa de Caçador",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1307,
+            "name": "Camisa de Ilhéu",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1308,
+            "name": "Camisa de Repórter",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1309,
+            "name": "Camisa de Tropa de Choque",
+            "price": 520,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1310,
+            "name": "Camisa de Xerife Sobrevivente",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1311,
+            "name": "Camisa de Soldado",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1312,
+            "name": "Camisa de Adolescente",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1313,
+            "name": "Camisa de Errante",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1316,
+            "name": "Camisa de Empresário",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1318,
+            "name": "Camisa de Militar",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1319,
+            "name": "Camisa de Caipira",
+            "price": 50,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1320,
+            "name": "Camisa de Esportista",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1321,
+            "name": "Camisa de Atleta",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1322,
+            "name": "Camisa de Praiano",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1323,
+            "name": "Camisa de Pedreiro",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1324,
+            "name": "Camisa de Alpinista de Obra",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1325,
+            "name": "Camisa de Sinalizador",
+            "price": 50,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1326,
+            "name": "Camisa de Mecânico",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1328,
+            "name": "Camisa de Operário",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1329,
+            "name": "Camisa de Engenheiro",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1330,
+            "name": "Camisa de Garoto da Fazenda",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1332,
+            "name": "Camisa de Fazendeiro Veterano",
+            "price": 50,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1334,
+            "name": "Camisa de Fora da Lei",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1335,
+            "name": "Camisa de Banqueiro",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1336,
+            "name": "Camisa de Cowboy",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1337,
+            "name": "Camisa de Pistoleiro",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1338,
+            "name": "Camisa de Xerife",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1339,
+            "name": "Camisa de Bandido",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1340,
+            "name": "Camisa de Capitão",
+            "price": 520,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1341,
+            "name": "Camisa de Garimpeiro",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1342,
+            "name": "Camisa de Garimpeiro Veterano",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1343,
+            "name": "Camisa de Caçador da Fronteira",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1344,
+            "name": "Camisa de Vaqueiro",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1345,
+            "name": "Camisa de Bandoleiro",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1346,
+            "name": "Camisa de Chefe Tribal",
+            "price": 520,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1347,
+            "name": "Camisa de Guerreiro Tribal",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1348,
+            "name": "Camisa de Guerreiro da Lua",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1349,
+            "name": "Camisa de Guerreiro do Lobo",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1350,
+            "name": "Camisa de Padre",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1351,
+            "name": "Camisa de Mascate",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1352,
+            "name": "Camisa de Cavalaria",
+            "price": 300,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1353,
+            "name": "Camisa de Capanga",
+            "price": 150,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1354,
+            "name": "Camisa de Brutamontes",
+            "price": 150,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1355,
+            "name": "Camisa de Zé Pilantra",
+            "price": 260,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
+            "skinId": 1401,
+            "name": "Calça de Motoqueiro",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1402,
+            "name": "Calça de Executivo",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1403,
+            "name": "Calça de Descolado",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1404,
+            "name": "Calça de Criminoso",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1405,
+            "name": "Calça de Andarilho",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1406,
+            "name": "Calça de Caçador",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1407,
+            "name": "Calça de Ilhéu",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1408,
+            "name": "Calça de Repórter",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1409,
+            "name": "Calça de Tropa de Choque",
+            "price": 350,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1410,
+            "name": "Calça de Xerife Sobrevivente",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1411,
+            "name": "Calça de Soldado",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1413,
+            "name": "Calça de Errante",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1416,
+            "name": "Calça de Empresário",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1418,
+            "name": "Calça de Militar",
+            "price": 200,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1419,
+            "name": "Calça de Caipira",
+            "price": 35,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1420,
+            "name": "Calça de Esportista",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1421,
+            "name": "Calça de Atleta",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1422,
+            "name": "Calça de Praiano",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1423,
+            "name": "Calça de Pedreiro",
+            "price": 35,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1424,
+            "name": "Calça de Alpinista de Obra",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1425,
+            "name": "Calça de Sinalizador",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1426,
+            "name": "Calça de Mecânico",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1427,
+            "name": "Calça de Capa de Chuva",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1428,
+            "name": "Calça de Operário",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1429,
+            "name": "Calça de Engenheiro",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1431,
+            "name": "Calça de Fazendeiro",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1432,
+            "name": "Calça de Fazendeiro Veterano",
+            "price": 35,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1434,
+            "name": "Calça de Fora da Lei",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1435,
+            "name": "Calça de Banqueiro",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1436,
+            "name": "Calça de Cowboy",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1437,
+            "name": "Calça de Pistoleiro",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1438,
+            "name": "Calça de Xerife",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1439,
+            "name": "Calça de Bandido",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1440,
+            "name": "Calça de Capitão",
+            "price": 350,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1442,
+            "name": "Calça de Garimpeiro Veterano",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1443,
+            "name": "Calça de Caçador da Fronteira",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1444,
+            "name": "Calça de Vaqueiro",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1445,
+            "name": "Calça de Bandoleiro",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1446,
+            "name": "Calça de Chefe Tribal",
+            "price": 350,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1447,
+            "name": "Calça de Guerreiro Tribal",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1449,
+            "name": "Calça de Guerreiro do Lobo",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1450,
+            "name": "Calça de Padre",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1451,
+            "name": "Calça de Mascate",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1452,
+            "name": "Calça de Cavalaria",
+            "price": 200,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1453,
+            "name": "Calça de Capanga",
+            "price": 100,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1454,
+            "name": "Calça de Brutamontes",
+            "price": 100,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1455,
+            "name": "Calça de Zé Pilantra",
+            "price": 260,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1501,
+            "name": "Sapatos de Motoqueiro",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1502,
+            "name": "Sapatos de Executivo",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1503,
+            "name": "Sapatos de Descolado",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1504,
+            "name": "Sapatos de Criminoso",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1505,
+            "name": "Sapatos de Andarilho",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1506,
+            "name": "Sapatos de Caçador",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1507,
+            "name": "Sapatos de Ilhéu",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1508,
+            "name": "Sapatos de Repórter",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1509,
+            "name": "Sapatos de Tropa de Choque",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1510,
+            "name": "Sapatos de Xerife Sobrevivente",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1511,
+            "name": "Sapatos de Soldado",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1512,
+            "name": "Sapatos de Adolescente",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1513,
+            "name": "Sapatos de Errante",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1516,
+            "name": "Sapatos de Empresário",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1518,
+            "name": "Sapatos de Militar",
+            "price": 140,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1519,
+            "name": "Sapatos de Caipira",
+            "price": 25,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1520,
+            "name": "Sapatos de Esportista",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1521,
+            "name": "Sapatos de Atleta",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1522,
+            "name": "Sapatos de Praiano",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1523,
+            "name": "Sapatos de Pedreiro",
+            "price": 25,
+            "currency": "DS",
+            "available": true,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1524,
+            "name": "Sapatos de Alpinista de Obra",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1525,
+            "name": "Sapatos de Sinalizador",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1526,
+            "name": "Sapatos de Mecânico",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1527,
+            "name": "Sapatos de Capa de Chuva",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1528,
+            "name": "Sapatos de Operário",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1529,
+            "name": "Sapatos de Engenheiro",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1530,
+            "name": "Sapatos de Garoto da Fazenda",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1531,
+            "name": "Sapatos de Fazendeiro",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1532,
+            "name": "Sapatos de Fazendeiro Veterano",
+            "price": 25,
+            "currency": "DS",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1533,
+            "name": "Sapatos de Espantalho",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1534,
+            "name": "Sapatos de Fora da Lei",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1535,
+            "name": "Sapatos de Banqueiro",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1536,
+            "name": "Sapatos de Cowboy",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1537,
+            "name": "Sapatos de Pistoleiro",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1538,
+            "name": "Sapatos de Xerife",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1539,
+            "name": "Sapatos de Bandido",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1540,
+            "name": "Sapatos de Capitão",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1541,
+            "name": "Sapatos de Garimpeiro",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1542,
+            "name": "Sapatos de Garimpeiro Veterano",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1543,
+            "name": "Sapatos de Caçador da Fronteira",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1544,
+            "name": "Sapatos de Vaqueiro",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1545,
+            "name": "Sapatos de Bandoleiro",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1546,
+            "name": "Sapatos de Chefe Tribal",
+            "price": 240,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1547,
+            "name": "Sapatos de Guerreiro Tribal",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1548,
+            "name": "Sapatos de Guerreiro da Lua",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1549,
+            "name": "Sapatos de Guerreiro do Lobo",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1550,
+            "name": "Sapatos de Padre",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1551,
+            "name": "Sapatos de Mascate",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1552,
+            "name": "Sapatos de Cavalaria",
+            "price": 140,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1553,
+            "name": "Sapatos de Capanga",
+            "price": 70,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1554,
+            "name": "Sapatos de Brutamontes",
+            "price": 70,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 1555,
+            "name": "Sapatos de Zé Pilantra",
+            "price": 260,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shoes"
+        },
+        {
+            "skinId": 2001,
+            "name": "ak - camuflada",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2002,
+            "name": "ak-fúria da luz",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2003,
+            "name": "ak-golden",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2004,
+            "name": "ak-loba",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2005,
+            "name": "ak-mancha",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2006,
+            "name": "ak-venom",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2007,
+            "name": "ak - lava",
+            "price": 440,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "weapon:AK47"
+        },
+        {
+            "skinId": 2008,
+            "name": "rifle black-pink",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE-CACA"
+        },
+        {
+            "skinId": 2009,
+            "name": "rifle white-pink",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE-CACA"
+        },
+        {
+            "skinId": 2010,
+            "name": "rifle-fibra de carbono",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE-CACA"
+        },
+        {
+            "skinId": 2011,
+            "name": "rifle-lava",
+            "price": 460,
+            "currency": "DC",
+            "available": false,
+            "slotKey": "weapon:RIFLE-CACA"
+        },
+        {
+            "skinId": 2012,
+            "name": "rifle-liquid",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE-CACA"
+        },
+        {
+            "skinId": 2013,
+            "name": "rifle-morte branca",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE-CACA"
+        },
+        {
+            "skinId": 2014,
+            "name": "SMG GOLDEN",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:SMG"
+        },
+        {
+            "skinId": 2015,
+            "name": "DESERT GOLDEN",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:DESERT"
+        },
+        {
+            "skinId": 2016,
+            "name": "Caveira Dourada",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE_T4"
+        },
+        {
+            "skinId": 2017,
+            "name": "Caveira Vermelha",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE_T4"
+        },
+        {
+            "skinId": 2018,
+            "name": "Escamas douradas",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE_T4"
+        },
+        {
+            "skinId": 2019,
+            "name": "Guerreira Cyberpunk",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE_T4"
+        },
+        {
+            "skinId": 2020,
+            "name": "VaporWave",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "weapon:RIFLE_T4"
+        },
+        {
+            "skinId": 3001,
+            "name": "Fornalha Infernal",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:FORNALHA"
+        },
+        {
+            "skinId": 3002,
+            "name": "Boca De Fogo",
+            "price": 180,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:FORNALHA"
+        },
+        {
+            "skinId": 3003,
+            "name": "Halloween Drácula",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:FORNALHA"
+        },
+        {
+            "skinId": 3004,
+            "name": "Iglu",
+            "price": 40,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:FORNALHA"
+        },
+        {
+            "skinId": 3005,
+            "name": "Rupestre",
+            "price": 100,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:FORNALHA"
+        },
+        {
+            "skinId": 3009,
+            "name": "Purple Dragon",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_NIVEL_3"
+        },
+        {
+            "skinId": 3010,
+            "name": "Halloween kills",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_NIVEL_3"
+        },
+        {
+            "skinId": 3012,
+            "name": "Radiation Whisper",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_NIVEL_3"
+        },
+        {
+            "skinId": 3013,
+            "name": "Ar-Condicionado",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3014,
+            "name": "Miss guns",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3015,
+            "name": "Airdrop",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3016,
+            "name": "Caixa de papelão",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3017,
+            "name": "Pichação",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3018,
+            "name": "Caixa Militar",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3019,
+            "name": "Caixa de comida",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3020,
+            "name": "Caixa de minério",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3021,
+            "name": "Symbols Of Death",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3022,
+            "name": "Bombas Neon",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3023,
+            "name": "Madeireira",
+            "price": 60,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3024,
+            "name": "Minérios Neon",
+            "price": 80,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3025,
+            "name": "Sunshine",
+            "price": 240,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3029,
+            "name": "Caveiroso",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_DUPLA_NIVEL_3"
+        },
+        {
+            "skinId": 3030,
+            "name": "Halloween Smile",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_DUPLA_NIVEL_3"
+        }
+    ]
+}

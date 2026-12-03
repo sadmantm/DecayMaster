@@ -7,6 +7,7 @@ const bcrypt = require("bcrypt");
 const { DC_PACKAGES, processPayment, findPaymentByOrderId } = require("./shop-dc");
 const { PLAY_PRODUCTS } = require("./shop-google");
 const { registrarRotasAdminMissoes } = require("./quests");
+const { registrarRotasAdminDenuncias } = require("./player-reports");
 
 function nowSeconds() {
   return Math.floor(Date.now() / 1000);
@@ -1031,7 +1032,7 @@ function registrarRotasAdmin(app, deps) {
   const {
     config, logger, store, authStore, banStore, pushStore, fcm,
     shopStore, googleShop, skinCatalog, playWatcher,
-    encerrarAcesso, onCredited, rouletteStore, questStore,
+    encerrarAcesso, onCredited, rouletteStore, questStore, reportStore,
   } = deps;
 
   const db = authStore.db;
@@ -2265,6 +2266,15 @@ function registrarRotasAdmin(app, deps) {
     registrarRotasAdminMissoes(app, { logger, questStore, adminAuth, audit, prefix: r });
   } else {
     logger.warn("[Admin] questStore não informado — aba Missões indisponível.");
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // DENÚNCIAS
+  // ══════════════════════════════════════════════════════════════════════════
+  if (reportStore) {
+    registrarRotasAdminDenuncias(app, { reportStore, banStore, adminAuth, audit, wrap, prefix: r });
+  } else {
+    logger.warn("[Admin] reportStore não informado — aba Denúncias indisponível.");
   }
   logger.info("[Admin] Painel disponível em /admin — API em /admin/api");
 }
