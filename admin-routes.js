@@ -1033,6 +1033,7 @@ function registrarRotasAdmin(app, deps) {
     config, logger, store, authStore, banStore, pushStore, fcm,
     shopStore, googleShop, skinCatalog, playWatcher,
     encerrarAcesso, onCredited, rouletteStore, questStore, reportStore,
+    bundleStore, promoStore,
   } = deps;
 
   const db = authStore.db;
@@ -1887,6 +1888,15 @@ function registrarRotasAdmin(app, deps) {
     audit(req, "skins.reload", null, { carregadas: n });
     res.json({ ok: true, carregadas: n });
   });
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // CONJUNTOS / PROMOÇÕES (AIRDROP)
+  // ══════════════════════════════════════════════════════════════════════════
+  if (bundleStore && promoStore) {
+    require("./ofertas").registrarRotasAdminOfertas(app, {
+      r, adminAuth, wrap, audit, db, bundleStore, promoStore, skinsRaw: lerSkinsRaw,
+    });
+  }
 
   // ══════════════════════════════════════════════════════════════════════════
   // ROLETA

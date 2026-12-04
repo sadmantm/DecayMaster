@@ -4031,10 +4031,16 @@ const playWatcher = new PlayWatcher({
 const rouletteStore = new RouletteStore(authStore.db, { logger, skinCatalog });
 registrarRotasRoleta(app, { logger, rouletteStore, jwtAuth, serverAuth, rateLimiter });
 
+const { BundleStore, PromoStore, registrarRotasOfertas } = require("./ofertas");
+const bundleStore = new BundleStore(authStore.db, { logger, skinCatalog });
+const promoStore = new PromoStore(authStore.db, { logger, skinCatalog, bundleStore });
+registrarRotasOfertas(app, { logger, bundleStore, promoStore, jwtAuth, rateLimiter });
+
 registrarRotasAdmin(app, {
   config, logger, store, authStore, banStore, pushStore, fcm,
   shopStore, googleShop, skinCatalog, playWatcher,
   rateLimiter, encerrarAcesso, onCredited, rouletteStore, questStore, reportStore,
+  bundleStore, promoStore,
 });
 
 // ===== BACKGROUND JOBS =====

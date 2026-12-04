@@ -1,0 +1,22 @@
+{
+  "bundles": [
+    {
+      "bundleId": "ze_pilantra",
+      "name": "Conjunto Zé Pilantra",
+      "description": "Cabeça, camisa, calça e sapatos do Zé Pilantra.",
+      "items": [
+        1155,
+        1355,
+        1455,
+        1555
+      ],
+      "price": 800,
+      "currency": "DC",
+      "rarity": "legendary",
+      "available": true,
+      "order": 0,
+      "startsAt": null,
+      "endsAt": null
+    }
+  ]
+}

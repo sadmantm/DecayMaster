@@ -1,0 +1,32 @@
+{
+  "promos": [
+    {
+      "promoId": "airdrop_lancamento",
+      "title": "AIRDROP ESPECIAL",
+      "subtitle": "Conjunto Zé Pilantra + AK Golden + 100 DS",
+      "enabled": true,
+      "startsAt": 1796407140,
+      "endsAt": 1797012000,
+      "price": 900,
+      "originalPrice": 1380,
+      "currency": "DC",
+      "maxPerPlayer": 1,
+      "priority": 0,
+      "rewards": [
+        {
+          "type": "bundle",
+          "bundleId": "ze_pilantra"
+        },
+        {
+          "type": "skin",
+          "skinId": 2003
+        },
+        {
+          "type": "coins",
+          "currency": "DC",
+          "amount": 100
+        }
+      ]
+    }
+  ]
+}

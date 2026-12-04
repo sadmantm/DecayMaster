@@ -322,7 +322,7 @@ if (S.key) api("/ping", { silent: true }).then(entrar).catch(() => doLogout());
 /* ═══════════════════════════════ nav / router ═══════════════════════════════ */
 const NAV = [
 ["Operação", [["overview", "Visão geral"], ["players", "Jogadores"], ["coins", "Moedas"], ["bans", "Banimentos"], ["denuncias", "Denúncias"], ["servers", "Servidores"], ["push", "Push"], ["quests", "Missões"]]],
-["Loja", [["orders","Pedidos"], ["reports","Relatórios"], ["skins","Skins"], ["roulette","Roleta"],
+["Loja", [["orders","Pedidos"], ["reports","Relatórios"], ["skins","Skins"], ["bundles","Conjuntos"], ["promos","Promoções"], ["roulette","Roleta"],
              ["packages","Pacotes DC"], ["popups","Pop-ups"]]],
 ["Sistema", [["config", "Configuração"], ["logs", "Logs"], ["audit", "Auditoria"]]],
 ];
@@ -1428,6 +1428,211 @@ VIEWS.skins = async function () {
       <div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn p" id="kGo">Substituir catálogo</button></div>`, { wide: true });
     $("[data-x]", box).onclick = closeModal;
     $("#kGo", box).onclick = async () => { let list; try { list = JSON.parse($("#kJson", box).value); } catch (e) { return toast(`JSON inválido: ${e.message}`, "err"); } await api("/skins", { method: "PUT", body: { skins: list } }); closeModal(); toast("Catálogo substituído."); load(); };
+  };
+  await load();
+};
+
+/* ═══════════════════════════════ OFERTAS: helpers ═══════════════════════════════ */
+const ofDtLocal = (s) => { if (!s) return ""; const d = new Date(s * 1000); const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+const ofDtEpoch = (v) => v ? Math.floor(new Date(v).getTime() / 1000) : null;
+const ofParseIds = (v) => String(v || "").split(/[\s,;]+/).filter(Boolean).map(Number);
+function ofSkinNome(skins, id) { const s = skins.find((x) => x.skinId === id); return s ? `${esc(s.name || "?")} <span class="hint">${fmtN(s.price)} ${s.currency}</span>` : `<span class="tag danger">não existe</span>`; }
+function ofJanelaTag(startsAt, endsAt, now, enabled = true) {
+  if (!enabled) return '<span class="tag">desligada</span>';
+  if (startsAt && now < startsAt) return `<span class="tag info">começa ${fmtDT(startsAt)}</span>`;
+  if (endsAt && now >= endsAt) return '<span class="tag">encerrada</span>';
+  return `<span class="tag ok">ativa${endsAt ? ` · até ${fmtDT(endsAt)}` : ""}</span>`;
+}
+
+/* ═══════════════════════════════ CONJUNTOS ═══════════════════════════════ */
+VIEWS.bundles = async function () {
+  let d;
+  async function load() {
+    d = await api("/bundles");
+    const now = Math.floor(Date.now() / 1000);
+    const vendas = new Map(d.vendas.map((v) => [v.bundleId, v]));
+    $("#bInfo").textContent = `${d.raw.bundles?.length || 0} no arquivo · ${d.carregados} carregado(s)`;
+    $("#bErr").innerHTML = d.erros.length ? `<div class="dangerbox" style="margin-bottom:12px"><b>bundles.json tem problemas</b> (o inválido não foi carregado):<br>${d.erros.map(esc).join("<br>")}</div>` : "";
+    $("#bList").innerHTML = table([
+      { h: "Conjunto", f: (b) => `<b>${esc(b.name)}</b><div class="hint mono">${esc(b.bundleId)}</div>` },
+      { h: "Peças", f: (b) => (b.items || []).map((id) => `<div><span class="mono">${id}</span> ${ofSkinNome(d.skins, id)}</div>`).join("") },
+      { h: "Preço", f: (b) => { const soma = (b.items || []).reduce((a, id) => { const s = d.skins.find((x) => x.skinId === id); return a + (s && (s.currency || "DC") === (b.currency || "DC") ? s.price : 0); }, 0); return `<b>${fmtN(b.price)}</b> ${esc(b.currency || "DC")}${soma ? `<div class="hint">avulso ${fmtN(soma)}${soma > b.price ? ` · -${Math.round((1 - b.price / soma) * 100)}%` : ""}</div>` : ""}`; }, num: true },
+      { h: "Status", f: (b) => b.available === false ? '<span class="tag">oculto</span>' : ofJanelaTag(b.startsAt, b.endsAt, now) },
+      { h: "Vendas", f: (b) => { const v = vendas.get(b.bundleId); return v ? `${fmtN(v.n)}<div class="hint">${fmtN(v.total)} ${esc(b.currency || "DC")}</div>` : "0"; }, num: true },
+      { h: "", f: (b) => `<button class="btn sm" data-act="bEdit" data-id="${esc(b.bundleId)}">Editar</button> <button class="btn sm d" data-act="bRm" data-id="${esc(b.bundleId)}">Excluir</button>` },
+    ], d.raw.bundles || [], { empty: "Nenhum conjunto. Crie o primeiro." });
+    bindActions($("#bList"));
+  }
+  async function salvar(lista, msg) {
+    const x = await api("/bundles", { method: "PUT", body: { config: { ...d.raw, bundles: lista } } });
+    (x.avisos || []).forEach((a) => toast(a, "warn", 7000));
+    (x.avisosPromos || []).forEach((a) => toast(`Promoção afetada: ${a}`, "err", 9000));
+    toast(msg); closeModal(); load();
+  }
+  const form = (b) => {
+    const novo = !b; b = b || { bundleId: "", name: "", description: "", items: [], price: 0, currency: "DC", rarity: "legendary", available: true, order: 0 };
+    const box = modal(`<h2>${novo ? "Novo conjunto" : `Conjunto ${esc(b.bundleId)}`}</h2><div class="grid g2">
+      <div class="f"><label>bundleId (minúsculas, _ ou -)</label><input type="text" id="bId" value="${esc(b.bundleId)}" ${novo ? "" : "readonly"}></div>
+      <div class="f"><label>Nome exibido</label><input type="text" id="bName" maxlength="60" value="${esc(b.name)}"></div>
+      <div class="f" style="grid-column:1/-1"><label>Descrição</label><input type="text" id="bDesc" maxlength="200" value="${esc(b.description || "")}"></div>
+      <div class="f" style="grid-column:1/-1"><label>Peças (skinIds separados por vírgula, 2 a 12)</label><input type="text" id="bItems" value="${esc((b.items || []).join(", "))}"><div id="bItemsPrev" class="sub"></div></div>
+      <div class="f"><label>Preço do conjunto</label><input type="number" id="bPrice" min="0" value="${b.price}"></div>
+      <div class="f"><label>Moeda</label><select id="bCur"><option ${b.currency !== "DS" ? "selected" : ""}>DC</option><option ${b.currency === "DS" ? "selected" : ""}>DS</option></select></div>
+      <div class="f"><label>Raridade (cor do card)</label><select id="bRar">${RAR.map(([k, l]) => `<option value="${k}" ${b.rarity === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="f"><label>Ordem (menor aparece primeiro)</label><input type="number" id="bOrd" value="${b.order || 0}"></div>
+      <div class="f"><label>Início (opcional)</label><input type="datetime-local" id="bIni" value="${ofDtLocal(b.startsAt)}"></div>
+      <div class="f"><label>Fim (opcional)</label><input type="datetime-local" id="bFim" value="${ofDtLocal(b.endsAt)}"></div>
+      <div class="f"><label class="check"><input type="checkbox" id="bAv" ${b.available !== false ? "checked" : ""}> Disponível na loja</label></div></div>
+      <p class="hint">Quem já tem parte das peças paga só a fração das que faltam (proporcional ao preço avulso). Peças podem estar ocultas na loja avulsa: o conjunto continua vendendo.</p>
+      <div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn p" id="bGo">Salvar e aplicar</button></div>`, { wide: true });
+    const prev = () => { const ids = ofParseIds($("#bItems", box).value); let soma = 0; $("#bItemsPrev", box).innerHTML = ids.map((id) => { const s = d.skins.find((x) => x.skinId === id); if (s && s.currency === $("#bCur", box).value) soma += s.price; return `<div><span class="mono">${id}</span> ${ofSkinNome(d.skins, id)}</div>`; }).join("") + (soma ? `<div><b>Soma avulsa: ${fmtN(soma)} ${$("#bCur", box).value}</b></div>` : ""); };
+    $("#bItems", box).oninput = prev; $("#bCur", box).onchange = prev; prev();
+    $("[data-x]", box).onclick = closeModal;
+    $("#bGo", box).onclick = async () => {
+      const x = {
+        bundleId: $("#bId", box).value.trim(), name: $("#bName", box).value.trim(), description: $("#bDesc", box).value.trim(),
+        items: ofParseIds($("#bItems", box).value), price: +$("#bPrice", box).value, currency: $("#bCur", box).value,
+        rarity: $("#bRar", box).value, order: +$("#bOrd", box).value || 0, available: $("#bAv", box).checked,
+        startsAt: ofDtEpoch($("#bIni", box).value), endsAt: ofDtEpoch($("#bFim", box).value),
+      };
+      const lista = (d.raw.bundles || []).filter((y) => y.bundleId !== (novo ? x.bundleId : b.bundleId));
+      if (novo && lista.length !== (d.raw.bundles || []).length) return toast("Já existe um conjunto com esse id.", "err");
+      lista.push(x);
+      await salvar(lista, "Conjunto salvo.");
+    };
+  };
+  setMain(`<div class="top"><div><h1>Conjuntos</h1><p id="bInfo"></p></div><div class="row"><button class="btn" data-act="bJson">Editar JSON</button><button class="btn" data-act="bReload">Recarregar do disco</button><button class="btn p" data-act="bNew">Novo conjunto</button></div></div>
+    <p class="hint" style="margin:0 0 12px">Aparecem na aba <b>Conjuntos</b> da loja do jogo. O preço aqui é a fonte da verdade: o cliente só envia o id e o preço que está vendo.</p><div id="bErr"></div><div id="bList"></div>`);
+  ACTIONS.bNew = () => form(null);
+  ACTIONS.bEdit = (x) => form((d.raw.bundles || []).find((b) => b.bundleId === x.id));
+  ACTIONS.bRm = async (x) => { if (await confirmar("Excluir conjunto", `Remove '${esc(x.id)}' da loja. Quem comprou continua com as skins. Promoções que usam este conjunto passam a ser recusadas ao salvar.`, { danger: true, okLabel: "Excluir" })) await salvar((d.raw.bundles || []).filter((b) => b.bundleId !== x.id), "Conjunto excluído."); };
+  ACTIONS.bReload = async () => { const r = await api("/bundles/reload", { method: "POST", body: {} }); toast(`${r.carregados} conjunto(s) carregado(s).`); load(); };
+  ACTIONS.bJson = () => {
+    const box = modal(`<h2>bundles.json</h2><textarea id="bJ" class="code">${esc(JSON.stringify(d.raw, null, 2))}</textarea><div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn p" id="bGo">Validar, salvar e aplicar</button></div>`, { wide: true });
+    $("[data-x]", box).onclick = closeModal;
+    $("#bGo", box).onclick = async () => { let c; try { c = JSON.parse($("#bJ", box).value); } catch (e) { return toast(`JSON inválido: ${e.message}`, "err"); } d.raw = { ...c }; await salvar(c.bundles || [], "bundles.json salvo."); };
+  };
+  await load();
+};
+
+/* ═══════════════════════════════ PROMOÇÕES (AIRDROP) ═══════════════════════════════ */
+VIEWS.promos = async function () {
+  let d;
+  const rewardTxt = (r) => r.type === "skin" ? `skin <span class="mono">${r.skinId}</span> ${ofSkinNome(d.skins, r.skinId)}`
+    : r.type === "bundle" ? `conjunto <b>${esc((d.bundles.find((b) => b.bundleId === r.bundleId) || {}).name || r.bundleId)}</b>`
+    : `<b>${fmtN(r.amount)} ${esc(r.currency)}</b>`;
+  async function load() {
+    d = await api("/promos");
+    const now = d.serverTime;
+    $("#pInfo").textContent = `${d.raw.promos?.length || 0} no arquivo · ${d.carregadas} carregada(s) · hora do master ${fmtDT(now)}`;
+    $("#pErr").innerHTML = d.erros.length ? `<div class="dangerbox" style="margin-bottom:12px"><b>promos.json tem problemas</b> (o inválido não foi carregado):<br>${d.erros.map(esc).join("<br>")}</div>` : "";
+    $("#pList").innerHTML = table([
+      { h: "Promoção", f: (p) => `<b>${esc(p.title)}</b><div class="hint">${esc(p.subtitle || "")}</div><div class="hint mono">${esc(p.promoId)} · prioridade ${p.priority || 0}</div>` },
+      { h: "Recompensas", f: (p) => (p.rewards || []).map((r) => `<div>${rewardTxt(r)}</div>`).join("") },
+      { h: "Preço", f: (p) => `<b>${fmtN(p.price)}</b> ${esc(p.currency || "DC")}${p.originalPrice ? `<div class="hint"><s>${fmtN(p.originalPrice)}</s> · -${Math.round((1 - p.price / p.originalPrice) * 100)}%</div>` : ""}`, num: true },
+      { h: "Janela", f: (p) => `${ofJanelaTag(p.startsAt, p.endsAt, now, p.enabled !== false)}<div class="hint">${fmtDT(p.startsAt)} → ${fmtDT(p.endsAt)}</div><div class="hint">limite ${p.maxPerPlayer === 0 ? "ilimitado" : `${p.maxPerPlayer ?? 1}/jogador`}</div>` },
+      { h: "Vendas", f: (p) => { const v = d.vendas.filter((x) => x.promoId === p.promoId); return v.length ? v.map((x) => `${fmtN(x.n)} <span class="hint">(${fmtN(x.jogadores)} jog.) ${fmtN(x.total)} ${esc(x.currency)}</span>`).join("<br>") : "0"; }, num: true },
+      { h: "", f: (p) => `<button class="btn sm" data-act="pEdit" data-id="${esc(p.promoId)}">Editar</button> <button class="btn sm" data-act="pBuys" data-id="${esc(p.promoId)}">Compras</button> <button class="btn sm d" data-act="pRm" data-id="${esc(p.promoId)}">Excluir</button>` },
+    ], d.raw.promos || [], { empty: "Nenhuma promoção. Crie a primeira: ela aparece como airdrop na tela inicial." });
+    bindActions($("#pList"));
+  }
+  async function salvar(lista, msg) {
+    const x = await api("/promos", { method: "PUT", body: { config: { ...d.raw, promos: lista } } });
+    (x.avisos || []).forEach((a) => toast(a, "warn", 8000));
+    toast(msg); closeModal(); load();
+  }
+  const rewardRow = (r = { type: "skin" }) => `<div class="row rw" style="gap:6px;margin-bottom:6px">
+    <select class="sm rT"><option value="skin" ${r.type === "skin" ? "selected" : ""}>Skin</option><option value="bundle" ${r.type === "bundle" ? "selected" : ""}>Conjunto</option><option value="coins" ${r.type === "coins" ? "selected" : ""}>Moedas</option></select>
+    <input type="number" class="sm rSkin" placeholder="skinId" style="width:110px" value="${r.skinId ?? ""}">
+    <select class="sm rBundle">${d.bundles.map((b) => `<option value="${esc(b.bundleId)}" ${r.bundleId === b.bundleId ? "selected" : ""}>${esc(b.name)}</option>`).join("") || "<option value=''>(nenhum conjunto)</option>"}</select>
+    <select class="sm rCur"><option ${r.currency !== "DC" ? "selected" : ""}>DS</option><option ${r.currency === "DC" ? "selected" : ""}>DC</option></select>
+    <input type="number" class="sm rAmt" placeholder="quantidade" min="1" style="width:110px" value="${r.amount ?? ""}">
+    <span class="rNome hint"></span><button class="btn sm d rDel" type="button">x</button></div>`;
+  const form = (p) => {
+    const novo = !p; const agora = Math.floor(Date.now() / 1000);
+    p = p || { promoId: "", title: "AIRDROP", subtitle: "", enabled: true, startsAt: agora, endsAt: agora + 3 * 86400, price: 0, originalPrice: null, currency: "DC", maxPerPlayer: 1, priority: 0, rewards: [] };
+    const box = modal(`<h2>${novo ? "Nova promoção" : `Promoção ${esc(p.promoId)}`}</h2><div class="grid g2">
+      <div class="f"><label>promoId (minúsculas, _ ou -)</label><input type="text" id="pId" value="${esc(p.promoId)}" ${novo ? "" : "readonly"}></div>
+      <div class="f"><label>Título (texto em cima da caixa, até 40)</label><input type="text" id="pTit" maxlength="40" value="${esc(p.title)}"></div>
+      <div class="f" style="grid-column:1/-1"><label>Subtítulo (até 80)</label><input type="text" id="pSub" maxlength="80" value="${esc(p.subtitle || "")}"></div>
+      <div class="f"><label>Início</label><input type="datetime-local" id="pIni" value="${ofDtLocal(p.startsAt)}"></div>
+      <div class="f"><label>Fim (cronômetro conta até aqui)</label><input type="datetime-local" id="pFim" value="${ofDtLocal(p.endsAt)}"></div>
+      <div class="f"><label>Preço</label><input type="number" id="pPrice" min="0" value="${p.price}"><span class="sub">0 = presente grátis</span></div>
+      <div class="f"><label>Moeda</label><select id="pCur"><option ${p.currency !== "DS" ? "selected" : ""}>DC</option><option ${p.currency === "DS" ? "selected" : ""}>DS</option></select></div>
+      <div class="f"><label>Preço original riscado (opcional)</label><input type="number" id="pOrig" min="0" value="${p.originalPrice || ""}"><span class="sub" id="pSelo"></span><button class="btn sm" type="button" id="pCalc" style="margin-top:6px">Usar valor das recompensas</button></div>
+      <div class="f"><label>Compras por jogador (0 = ilimitado)</label><input type="number" id="pMax" min="0" value="${p.maxPerPlayer ?? 1}"></div>
+      <div class="f"><label>Prioridade (maior aparece na caixa)</label><input type="number" id="pPri" value="${p.priority || 0}"></div>
+      <div class="f"><label class="check"><input type="checkbox" id="pEn" ${p.enabled !== false ? "checked" : ""}> Ligada</label></div>
+      <div class="f" style="grid-column:1/-1"><label>Recompensas (1 a 12)</label><div id="pRw">${(p.rewards || []).map(rewardRow).join("")}</div><button class="btn sm" type="button" id="pAdd">+ recompensa</button></div></div>
+      <p class="hint">Skins que o jogador já tem não são entregues de novo. Se ele já tiver todas as skins e a promoção não der moedas, a compra é bloqueada.</p>
+      <div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn p" id="pGo">Salvar e aplicar</button></div>`, { wide: true });
+    const sync = () => $$(".rw", box).forEach((row) => {
+      const t = $(".rT", row).value;
+      $(".rSkin", row).style.display = t === "skin" ? "" : "none";
+      $(".rBundle", row).style.display = t === "bundle" ? "" : "none";
+      $(".rCur", row).style.display = $(".rAmt", row).style.display = t === "coins" ? "" : "none";
+      $(".rNome", row).innerHTML = t === "skin" && $(".rSkin", row).value ? ofSkinNome(d.skins, +$(".rSkin", row).value) : "";
+      $(".rT", row).onchange = sync; $(".rSkin", row).oninput = sync; $(".rDel", row).onclick = () => { row.remove(); };
+    });
+    // Valor avulso das recompensas na moeda da promoção (skins e conjuntos pelo preço da loja; moedas pelo valor de face).
+    const valorRecompensas = () => {
+      const cur = $("#pCur", box).value;
+      return $$(".rw", box).reduce((a, row) => {
+        const t = $(".rT", row).value;
+        if (t === "skin") { const sk = d.skins.find((x) => x.skinId === +$(".rSkin", row).value); return a + (sk && (sk.currency || "DC") === cur ? sk.price || 0 : 0); }
+        if (t === "bundle") { const b = (d.bundles || []).find((x) => x.bundleId === $(".rBundle", row).value); return a + (b && (b.currency || "DC") === cur ? b.price || 0 : 0); }
+        return a + ($(".rCur", row).value === cur ? +$(".rAmt", row).value || 0 : 0);
+      }, 0);
+    };
+    const selo = () => {
+      const pr = +$("#pPrice", box).value || 0, orig = +$("#pOrig", box).value || 0, v = valorRecompensas();
+      const pct = orig > pr && orig > 0 ? Math.round((1 - pr / orig) * 100) : 0;
+      $("#pSelo", box).innerHTML = (pct > 0 ? `Selo no jogo: <b>-${pct}%</b> (calculado de preço x riscado)` : "Sem selo de desconto (riscado vazio ou menor que o preço)")
+        + (v ? ` · recompensas valem ${fmtN(v)} ${esc($("#pCur", box).value)}` : "");
+    };
+    $("#pCalc", box).onclick = () => { const v = valorRecompensas(); if (!v) return toast("As recompensas não têm valor na moeda escolhida.", "err"); $("#pOrig", box).value = v; selo(); };
+    ["#pPrice", "#pOrig", "#pCur"].forEach((q) => { $(q, box).addEventListener("input", selo); $(q, box).addEventListener("change", selo); });
+    $("#pRw", box).addEventListener("input", selo); $("#pRw", box).addEventListener("change", selo);
+    $("#pAdd", box).onclick = () => { $("#pRw", box).insertAdjacentHTML("beforeend", rewardRow()); sync(); selo(); };
+    sync(); selo();
+    $("[data-x]", box).onclick = closeModal;
+    $("#pGo", box).onclick = async () => {
+      const rewards = $$(".rw", box).map((row) => {
+        const t = $(".rT", row).value;
+        return t === "skin" ? { type: "skin", skinId: +$(".rSkin", row).value }
+          : t === "bundle" ? { type: "bundle", bundleId: $(".rBundle", row).value }
+          : { type: "coins", currency: $(".rCur", row).value, amount: +$(".rAmt", row).value };
+      });
+      const x = {
+        promoId: $("#pId", box).value.trim(), title: $("#pTit", box).value.trim(), subtitle: $("#pSub", box).value.trim(),
+        enabled: $("#pEn", box).checked, startsAt: ofDtEpoch($("#pIni", box).value), endsAt: ofDtEpoch($("#pFim", box).value),
+        price: +$("#pPrice", box).value, originalPrice: +$("#pOrig", box).value || null, currency: $("#pCur", box).value,
+        maxPerPlayer: +$("#pMax", box).value, priority: +$("#pPri", box).value || 0, rewards,
+      };
+      const lista = (d.raw.promos || []).filter((y) => y.promoId !== (novo ? x.promoId : p.promoId));
+      if (novo && lista.length !== (d.raw.promos || []).length) return toast("Já existe uma promoção com esse id.", "err");
+      lista.push(x);
+      await salvar(lista, "Promoção salva.");
+    };
+  };
+  setMain(`<div class="top"><div><h1>Promoções (Airdrop)</h1><p id="pInfo"></p></div><div class="row"><button class="btn" data-act="pJson">Editar JSON</button><button class="btn" data-act="pReload">Recarregar do disco</button><button class="btn p" data-act="pNew">Nova promoção</button></div></div>
+    <p class="hint" style="margin:0 0 12px">A promoção ativa de maior prioridade aparece como uma caixa de airdrop na tela inicial, com o título e o cronômetro em cima. Pode dar skins, conjuntos e moedas DC/DS.</p><div id="pErr"></div><div id="pList"></div><div id="pBuys"></div>`);
+  ACTIONS.pNew = () => form(null);
+  ACTIONS.pEdit = (x) => form((d.raw.promos || []).find((p) => p.promoId === x.id));
+  ACTIONS.pRm = async (x) => { if (await confirmar("Excluir promoção", `Remove '${esc(x.id)}'. O histórico de compras continua no banco.`, { danger: true, okLabel: "Excluir" })) await salvar((d.raw.promos || []).filter((p) => p.promoId !== x.id), "Promoção excluída."); };
+  ACTIONS.pReload = async () => { const r = await api("/promos/reload", { method: "POST", body: {} }); toast(`${r.carregadas} promoção(ões) carregada(s).`); load(); };
+  ACTIONS.pBuys = async (x) => {
+    const r = await api(`/promos/purchases?promoId=${encodeURIComponent(x.id)}&limit=200`);
+    $("#pBuys").innerHTML = `<div class="panel" style="margin-top:14px"><h2 style="margin-bottom:10px">Compras de ${esc(x.id)}</h2>${table([
+      { h: "Quando", f: (c) => fmtDT(c.createdAt) }, { h: "Jogador", f: (c) => playerLink(c.playerId, c.playerName) },
+      { h: "Pago", f: (c) => `${fmtN(c.charged)} ${esc(c.currency)}`, num: true },
+      { h: "Recebeu", f: (c) => `skins [${esc(JSON.parse(c.grantedSkins || "[]").join(", "))}]${c.coinsDC ? ` +${fmtN(c.coinsDC)} DC` : ""}${c.coinsDS ? ` +${fmtN(c.coinsDS)} DS` : ""}` },
+    ], r.rows, { empty: "Ninguém comprou ainda." })}</div>`;
+  };
+  ACTIONS.pJson = () => {
+    const box = modal(`<h2>promos.json</h2><p class="hint">Tempos em epoch <b>segundos</b>.</p><textarea id="pJ" class="code">${esc(JSON.stringify(d.raw, null, 2))}</textarea><div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn p" id="pGo">Validar, salvar e aplicar</button></div>`, { wide: true });
+    $("[data-x]", box).onclick = closeModal;
+    $("#pGo", box).onclick = async () => { let c; try { c = JSON.parse($("#pJ", box).value); } catch (e) { return toast(`JSON inválido: ${e.message}`, "err"); } d.raw = { ...c }; await salvar(c.promos || [], "promos.json salvo."); };
   };
   await load();
 };
@@ -3032,7 +3237,7 @@ VIEWS.audit = async function () {
     bindActions($("#alist"));
   }
   setMain(`<div class="top"><div><h1>Auditoria</h1><p>Tudo que foi feito por este painel: quem, quando, em quem.</p></div>
-    <div class="row"><select id="aact" class="sm"><option value="">Toda ação</option>${["player", "coins", "ban", "reports", "server", "order", "skins", "roulette", "packages", "quests", "config", "push", "play"].map((a) => `<option>${a}</option>`).join("")}</select><input type="text" id="atgt" class="sm" placeholder="alvo (playerId, orderId…)" style="width:200px"></div></div><div id="alist"></div>`);
+    <div class="row"><select id="aact" class="sm"><option value="">Toda ação</option>${["player", "coins", "ban", "reports", "server", "order", "skins", "bundles", "promos", "roulette", "packages", "quests", "config", "push", "play"].map((a) => `<option>${a}</option>`).join("")}</select><input type="text" id="atgt" class="sm" placeholder="alvo (playerId, orderId…)" style="width:200px"></div></div><div id="alist"></div>`);
   $("#aact").onchange = (e) => { st.action = e.target.value; st.offset = 0; load(); };
   $("#atgt").oninput = () => { st.target = $("#atgt").value.trim(); st.offset = 0; load(); };
   ACTIONS.page = (d) => { st.offset = Number(d.offset); load(); };
