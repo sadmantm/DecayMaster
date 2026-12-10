@@ -5,7 +5,7 @@ const path = require("path");
 const crypto = require("crypto");
 const bcrypt = require("bcrypt");
 const { DC_PACKAGES, processPayment, findPaymentByOrderId } = require("./shop-dc");
-const { PLAY_PRODUCTS } = require("./shop-google");
+const { PLAY_PRODUCTS, verificarECreditar } = require("./shop-google");
 const { registrarRotasAdminMissoes } = require("./quests");
 const { registrarRotasAdminDenuncias } = require("./player-reports");
 
@@ -1733,6 +1733,20 @@ function registrarRotasAdmin(app, deps) {
     db.prepare(`UPDATE dc_orders SET status = ?, failReason = COALESCE(?, failReason) WHERE orderId = ?`).run(status, reason || null, order.orderId);
     audit(req, "order.setStatus", order.orderId, { status, reason });
     res.json({ ok: true, order: shopStore.getOrder(order.orderId) });
+  }));
+
+  // Reconsulta a compra no Google e credita se estiver paga (idempotente).
+  // Use isto em vez de ajustar DC na mão: o ajuste manual não marca o pedido
+  // como creditado e, quando o jogo reenvia a compra, o jogador recebe 2x.
+  app.post(`${r}/orders/play/:token/reconcile`, adminAuth, wrap(async (req, res) => {
+    const order = googleShop.get(req.params.token);
+    if (!order) return bad(res, "Pedido não encontrado", 404);
+    const result = await verificarECreditar(
+      { productId: order.productId, purchaseToken: order.purchaseToken, playerId: order.playerId },
+      { googleShop, logger, onCredited },
+    );
+    audit(req, "order.playReconcile", order.purchaseToken.slice(0, 16), result);
+    res.json({ ok: true, result, order: googleShop.get(order.purchaseToken) });
   }));
 
   app.post(`${r}/orders/play/:token/revoke`, adminAuth, wrap((req, res) => {

@@ -199,6 +199,47 @@ class GoogleShopStore {
     return this.get(row.purchaseToken);
   }
 
+  /**
+   * Descobre o dono de uma compra pelo obfuscatedExternalAccountId que o
+   * Google devolve (HMAC do playerId, ver obfuscatedAccountId()).
+   *
+   * Necessário porque o RTDN costuma chegar ANTES do cliente chamar
+   * /shop/google/verify: o token ainda não está no banco e, sem isso, o
+   * aviso era descartado como "sem_dono".
+   *
+   * O HMAC não é reversível, então mantemos um índice hash -> playerId em
+   * memória, reconstruído (no máximo a cada 15s) quando aparece um hash novo.
+   */
+  findPlayerByObfuscatedId(hash) {
+    if (typeof hash !== "string" || hash.length !== 64) return null;
+    if (!this._obfIndex) this._obfIndex = new Map();
+
+    let playerId = this._obfIndex.get(hash);
+    if (playerId != null) return playerId;
+
+    const now = Date.now();
+    if (this._obfIndexBuiltAt && now - this._obfIndexBuiltAt < 15000) return null;
+
+    for (const { playerId: id } of this.db.prepare(`SELECT playerId FROM accounts`).iterate()) {
+      if (!this._obfIndex.has(id)) {
+        this._obfIndex.set(obfuscatedAccountId(id), id);
+      }
+    }
+    this._obfIndexBuiltAt = now;
+
+    playerId = this._obfIndex.get(hash);
+    return playerId != null ? playerId : null;
+  }
+
+  setStatus(purchaseToken, status, failReason) {
+    this.db
+      .prepare(
+        `UPDATE play_orders SET status = ?, failReason = ?, updatedAt = ?
+         WHERE purchaseToken = ? AND creditedAt IS NULL AND voidedAt IS NULL`,
+      )
+      .run(status, failReason || null, nowSeconds(), purchaseToken);
+  }
+
   markAcknowledged(purchaseToken) {
     this.db
       .prepare(`UPDATE play_orders SET acknowledged = 1, updatedAt = ? WHERE purchaseToken = ?`)
@@ -324,12 +365,16 @@ class GoogleShopStore {
       .all(nowSeconds() - maxAgeSeconds);
   }
 
-  // Compras que ficaram "pending" (Pix/boleto dentro do Play).
+  // Compras que precisam ser reconsultadas no Google:
+  //   pending    -> Pix/boleto dentro do Play, ainda não pago
+  //   unverified -> o cliente avisou da compra mas a consulta ao Google falhou
+  //                 (erro de rede/5xx); antes isso só era refeito quando o
+  //                 jogador reabria o jogo
   listPending(maxAgeSeconds = 7 * 24 * 3600) {
     return this.db
       .prepare(
         `SELECT * FROM play_orders
-         WHERE status = 'pending' AND creditedAt IS NULL AND voidedAt IS NULL
+         WHERE status IN ('pending', 'unverified') AND creditedAt IS NULL AND voidedAt IS NULL
            AND createdAt > ?`,
       )
       .all(nowSeconds() - maxAgeSeconds);
@@ -461,14 +506,27 @@ async function verificarECreditar(
   } catch (error) {
     if (error.status === 404 || error.status === 400) {
       logger.warn(`[Play] Token inválido/expirado (${error.status}): ${error.message}`);
+      // Para de reconsultar um token que o Google diz não existir.
+      if (existing) googleShop.setStatus(purchaseToken, "invalid", `google_${error.status}`);
       return { ok: false, error: "token_invalido" };
     }
     throw error;
   }
 
-  const owner = playerId ?? existing?.playerId ?? null;
+  // Dono: quem está reivindicando (cliente) > quem já está no banco >
+  // o hash de conta que o próprio Google devolve (RTDN antes do cliente).
+  const owner =
+    playerId ??
+    existing?.playerId ??
+    googleShop.findPlayerByObfuscatedId(purchase.obfuscatedExternalAccountId);
   if (owner == null) {
-    logger.warn(`[Play] Token sem dono conhecido: ${purchaseToken.slice(0, 16)}…`);
+    logger.error(
+      `[Play] Compra sem dono identificável: order ${purchase.orderId || "?"} (${productId}) — ` +
+        (purchase.obfuscatedExternalAccountId
+          ? "obfuscatedAccountId não corresponde a nenhuma conta"
+          : "o cliente não enviou obfuscatedAccountId") +
+        `. Será creditada quando o jogo chamar /shop/google/verify.`,
+    );
     return { ok: false, error: "sem_dono" };
   }
 
@@ -654,7 +712,32 @@ function registrarRotasGooglePlay(app, deps) {
       res.json({ ...result, consumeOk });
     } catch (error) {
       logger.error(`[Play] Erro em /shop/google/verify: ${error.message}`);
-      res.status(502).json({ ok: false, error: "Falha ao validar a compra com o Google" });
+
+      // Falha temporária ao falar com o Google: registra a compra para o job
+      // reconsultar sozinho. Sem isso o crédito só acontecia quando o jogador
+      // reabria o jogo (e o Unity reenviava a compra pendente).
+      const product = getPlayProduct(productId);
+      if (product && !googleShop.get(purchaseToken)) {
+        try {
+          googleShop.upsert({
+            purchaseToken,
+            playerId: req.playerId,
+            productId,
+            packageId: product.packageId,
+            quantity: 1,
+            totalDC: product.totalDC,
+            status: "unverified",
+            failReason: String(error.status || error.code || "erro").slice(0, 40),
+          });
+          logger.warn(`[Play] Compra guardada para reconsulta (player ${req.playerId}, ${productId})`);
+        } catch (e) {
+          logger.error(`[Play] Não consegui guardar compra para reconsulta: ${e.message}`);
+        }
+      }
+
+      // consumeOk: false -> o cliente NÃO deve consumir; a compra continua
+      // pendente no Unity e também na fila do master.
+      res.status(502).json({ ok: false, error: "Falha ao validar a compra com o Google", consumeOk: false });
     }
   });
 
@@ -679,17 +762,23 @@ function registrarRotasGooglePlay(app, deps) {
       }
     }
 
-    // ACK imediato: o Pub/Sub reenvia em caso de erro, e reenvio é inofensivo
-    // porque tudo aqui é idempotente.
-    res.status(204).end();
-
+    // Processa ANTES de responder. Antes o 204 saía primeiro: se a consulta
+    // ao Google falhasse, o Pub/Sub achava que tinha entregue e o aviso se
+    // perdia. Agora erro temporário -> 500 -> o Pub/Sub reenvia (com backoff).
+    // Reenvio é inofensivo porque tudo aqui é idempotente.
+    let payload;
     try {
       const encoded = req.body?.message?.data;
-      if (!encoded) return;
+      if (!encoded) return res.status(204).end();
+      payload = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
+    } catch (error) {
+      logger.warn(`[Play] RTDN com payload ilegível: ${error.message}`);
+      return res.status(204).end(); // reenviar não vai consertar
+    }
 
-      const payload = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
-      logger.debug(`[Play] RTDN: ${JSON.stringify(payload).slice(0, 300)}`);
+    logger.debug(`[Play] RTDN: ${JSON.stringify(payload).slice(0, 300)}`);
 
+    try {
       // Reembolso / chargeback
       if (payload.voidedPurchaseNotification) {
         const { purchaseToken, orderId } = payload.voidedPurchaseNotification;
@@ -700,7 +789,7 @@ function registrarRotasGooglePlay(app, deps) {
               (r.residual > 0 ? ` (${r.residual} DC já gastos — revisar)` : ""),
           );
         }
-        return;
+        return res.status(204).end();
       }
 
       // Consumível: 1 = comprado (pending virou pago), 2 = cancelado
@@ -709,16 +798,22 @@ function registrarRotasGooglePlay(app, deps) {
 
         if (notificationType === 2) {
           googleShop.revoke(purchaseToken, "one_time_product_canceled");
-          return;
+          return res.status(204).end();
         }
 
-        await verificarECreditar(
+        const result = await verificarECreditar(
           { productId: sku, purchaseToken, playerId: null },
           { googleShop, logger, onCredited },
         );
+        if (!result.ok) {
+          logger.warn(`[Play] RTDN não creditou (${result.error}) order/token ${purchaseToken.slice(0, 16)}…`);
+        }
       }
+
+      return res.status(204).end();
     } catch (error) {
-      logger.error(`[Play] Erro processando RTDN: ${error.message}`);
+      logger.error(`[Play] Erro processando RTDN (Pub/Sub vai reenviar): ${error.message}`);
+      return res.status(500).json({ ok: false });
     }
   });
 
@@ -743,19 +838,32 @@ function iniciarJobsGooglePlay({ googleShop, logger, onCredited }) {
     }
   }, 15 * 60 * 1000);
 
-  // 2) Reconsulta compras pendentes (Pix/boleto dentro do Play)
-  const t2 = setInterval(async () => {
-    for (const order of googleShop.listPending()) {
-      try {
-        await verificarECreditar(
-          { productId: order.productId, purchaseToken: order.purchaseToken, playerId: order.playerId },
-          { googleShop, logger, onCredited },
-        );
-      } catch (error) {
-        logger.warn(`[Play] recheck de pendente falhou: ${error.message}`);
+  // 2) Reconsulta compras pendentes (Pix/boleto dentro do Play) e as que
+  //    ficaram "unverified" porque o Google não respondeu na hora.
+  let rechecando = false;
+  const recheck = async () => {
+    if (rechecando) return;
+    rechecando = true;
+    try {
+      for (const order of googleShop.listPending()) {
+        try {
+          const r = await verificarECreditar(
+            { productId: order.productId, purchaseToken: order.purchaseToken, playerId: order.playerId },
+            { googleShop, logger, onCredited },
+          );
+          if (order.status === "unverified" && r.credited) {
+            logger.info(`[Play] Compra recuperada pela reconsulta (player ${order.playerId}, ${order.productId})`);
+          }
+        } catch (error) {
+          logger.warn(`[Play] recheck de ${order.status} falhou: ${error.message}`);
+        }
       }
+    } finally {
+      rechecando = false;
     }
-  }, 10 * 60 * 1000);
+  };
+  const t2 = setInterval(recheck, 3 * 60 * 1000);
+  const t2boot = setTimeout(recheck, 30 * 1000);
 
   // 3) Varredura de estornos — cobre a janela em que o RTDN falhou
   const t3 = setInterval(async () => {
@@ -773,7 +881,7 @@ function iniciarJobsGooglePlay({ googleShop, logger, onCredited }) {
     }
   }, 60 * 60 * 1000);
 
-  for (const t of [t1, t2, t3]) if (t.unref) t.unref();
+  for (const t of [t1, t2, t2boot, t3]) if (t.unref) t.unref();
 
   logger.info("[Play] Jobs de Google Play iniciados");
 }

@@ -2259,6 +2259,13 @@ registrarRotasGooglePlay(app, {
   config, logger, googleShop, jwtAuth, rateLimiter, onCredited,
 });
 
+// Loja do site (DC Coin com desconto, Mercado Pago direto, sem Play Store).
+const { registrarRotasLojaWeb } = require("./shop-web");
+registrarRotasLojaWeb(app, {
+  config, logger, shopStore, onCredited,
+  isBanned: (playerId) => !!banStore.isPlayerBanned(playerId),
+});
+
 registrarRotasPopups(app, {
   config,
   logger,

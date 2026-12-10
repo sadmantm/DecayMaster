@@ -967,7 +967,7 @@ VIEWS.orders = async function (sub, arg) {
       { h: "Token", f: (o) => `<span class="mono" title="${esc(o.purchaseToken)}">${esc(o.purchaseToken.slice(0, 20))}…</span>` }, { h: "Jogador", f: (o) => playerLink(o.playerId, o.playerName) },
       { h: "Produto", f: (o) => `${esc(o.productId)} ×${o.quantity}` }, { h: "DC", f: (o) => fmtN(o.totalDC), num: true }, { h: "Status", f: (o) => statusTag(o.status) + (o.failReason ? ` <span class="hint">${esc(o.failReason)}</span>` : "") },
       { h: "GP order", f: (o) => `<span class="mono">${esc(o.gpOrderId || "—")}</span>` }, { h: "Ack", f: (o) => o.acknowledged ? "sim" : '<span class="tag gold">não</span>' }, { h: "Região", f: (o) => esc(o.regionCode || "—") },
-      { h: "Criado", f: (o) => fmtDT(o.createdAt) }, { h: "", f: (o) => o.creditedAt && !o.voidedAt ? `<button class="btn sm d" data-act="revoke" data-token="${esc(o.purchaseToken)}">Estornar</button>` : "" },
+      { h: "Criado", f: (o) => fmtDT(o.createdAt) }, { h: "", f: (o) => o.voidedAt ? "" : o.creditedAt ? `<button class="btn sm d" data-act="revoke" data-token="${esc(o.purchaseToken)}">Estornar</button>` : `<button class="btn sm" data-act="playcheck" data-token="${esc(o.purchaseToken)}">Consultar Google</button>` },
     ];
     $("#olist").innerHTML = table(cols, r.rows) + pager(r.total, st.limit, st.offset, "page");
     bindActions($("#olist"));
@@ -982,6 +982,7 @@ VIEWS.orders = async function (sub, arg) {
   ACTIONS.prov = (d) => goto(`#/orders/${d.p}`);
   ACTIONS.page = (d) => { st.offset = Number(d.offset); load(); };
   ACTIONS.revoke = async (d) => { if (await confirmar("Estornar compra Play", "Debita o DC creditado e anula a compra.", { danger: true, okLabel: "Estornar" })) { await api(`/orders/play/${encodeURIComponent(d.token)}/revoke`, { method: "POST", body: {} }); toast("Estornada."); load(); } };
+  ACTIONS.playcheck = async (d) => { const x = await api(`/orders/play/${encodeURIComponent(d.token)}/reconcile`, { method: "POST", body: {} }); const res = x.result || {}; toast(res.credited ? `Creditado: +${fmtN(res.totalDC)} DC` : res.ok ? `Google: ${res.state}${res.alreadyCredited ? " (já creditado)" : ""}` : `Não creditado: ${res.error}`, res.credited || res.alreadyCredited ? "ok" : "warn"); load(); };
   await load();
 };
 

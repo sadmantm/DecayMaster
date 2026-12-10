@@ -124,9 +124,11 @@ class ShopStore {
     `);
   }
 
-  createOrder(playerId, pkg) {
+  // opts.prefix: "dc" (jogo, padrão) ou "web" (loja do site, ver shop-web.js).
+  createOrder(playerId, pkg, opts = {}) {
     const now = nowSeconds();
-    const orderId = `dc_${playerId}_${now}_${crypto.randomBytes(4).toString("hex")}`;
+    const prefix = opts.prefix === "web" ? "web" : "dc";
+    const orderId = `${prefix}_${playerId}_${now}_${crypto.randomBytes(4).toString("hex")}`;
 
     this.db
       .prepare(
@@ -527,7 +529,8 @@ function registrarRotasLoja(app, deps) {
     // Reaproveita pedido pendente do mesmo pacote em vez de criar outro link.
     const reusable = shopStore
       .listPendingOrders(req.playerId)
-      .find((o) => o.packageId === packageId && o.initPoint);
+      // Pedidos do site (web_) têm preço com desconto e retorno no site: não misturar.
+      .find((o) => o.packageId === packageId && o.initPoint && !o.orderId.startsWith("web_"));
 
     if (reusable) {
       logger.debug(`[Shop] Reaproveitando pedido pendente ${reusable.orderId}`);
@@ -721,5 +724,9 @@ module.exports = {
   processPayment,
   findPaymentByOrderId,
   getPayment,
+  mpRequest,
+  mpDate,
+  getPackage,
+  packageToPublic,
   DC_PACKAGES,
 };
