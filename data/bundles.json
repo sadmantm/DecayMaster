@@ -17,6 +17,25 @@
       "order": 0,
       "startsAt": null,
       "endsAt": null
+    },
+    {
+      "bundleId": "natal",
+      "name": "Pacote de Natal",
+      "description": "Gorro, barba, jaqueta e calça de Papai Noel e o Baú Grande Presente.",
+      "items": [
+        1156,
+        1256,
+        1356,
+        1456,
+        3031
+      ],
+      "price": 990,
+      "currency": "DC",
+      "rarity": "legendary",
+      "available": true,
+      "order": -1,
+      "startsAt": null,
+      "endsAt": null
     }
   ]
 }

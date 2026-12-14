@@ -313,6 +313,30 @@
             "slotKey": "character:head"
         },
         {
+            "skinId": 1156,
+            "name": "Gorro de Natal",
+            "price": 150,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1157,
+            "name": "Cabeça de Boneco de Neve",
+            "price": 320,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
+            "skinId": 1158,
+            "name": "Calvão de Cria",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:head"
+        },
+        {
             "skinId": 1201,
             "name": "Óculos Clássico",
             "price": 80,
@@ -414,6 +438,14 @@
             "price": 160,
             "currency": "DC",
             "available": false,
+            "slotKey": "character:face"
+        },
+        {
+            "skinId": 1256,
+            "name": "Barba de Papai Noel",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
             "slotKey": "character:face"
         },
         {
@@ -809,6 +841,14 @@
             "slotKey": "character:shirt"
         },
         {
+            "skinId": 1356,
+            "name": "Jaqueta de Papai Noel",
+            "price": 280,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:shirt"
+        },
+        {
             "skinId": 1401,
             "name": "Calça de Motoqueiro",
             "price": 200,
@@ -1180,6 +1220,14 @@
             "skinId": 1455,
             "name": "Calça de Zé Pilantra",
             "price": 260,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "character:pants"
+        },
+        {
+            "skinId": 1456,
+            "name": "Calça de Papai Noel",
+            "price": 220,
             "currency": "DC",
             "available": true,
             "slotKey": "character:pants"
@@ -1943,6 +1991,46 @@
             "currency": "DC",
             "available": true,
             "slotKey": "object:PORTA_DUPLA_NIVEL_3"
+        },
+        {
+            "skinId": 3031,
+            "name": "Presente de Natal",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:BAUGRANDE"
+        },
+        {
+            "skinId": 3032,
+            "name": "Quebra-Nozes",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_NIVEL_3"
+        },
+        {
+            "skinId": 3033,
+            "name": "Presente de Aço",
+            "price": 300,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_DUPLA_NIVEL_3"
+        },
+        {
+            "skinId": 3034,
+            "name": "Guirlanda",
+            "price": 120,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_NIVEL_2"
+        },
+        {
+            "skinId": 3035,
+            "name": "Bengala Doce",
+            "price": 180,
+            "currency": "DC",
+            "available": true,
+            "slotKey": "object:PORTA_DUPLA_NIVEL_2"
         }
     ]
 }
