@@ -29,11 +29,12 @@
 
 const crypto = require("crypto");
 
-const MODALIDADES = {
+// Sem protótipo: MODALIDADES["constructor"] / ["toString"] (vindos do cliente) dão undefined.
+const MODALIDADES = Object.assign(Object.create(null), {
   solo: { porEquipe: 1, equipes: 12, ativa: false },
   duo: { porEquipe: 2, equipes: 6, ativa: true },
   squad: { porEquipe: 4, equipes: 4, ativa: false },
-};
+});
 const PLATAFORMAS = ["pc", "mobile"];
 
 const MOTIVOS_RANKING = ["UltimaEquipe", "Tempo"];
