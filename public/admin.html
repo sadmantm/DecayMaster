@@ -8,141 +8,205 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#1c222b; --surface:#242c37; --surface2:#2c3542; --line:#3a4554; --line2:#4a5667;
-  --text:#e7ebf1; --muted:#8e9aac; --dim:#65718a;
-  --gold:#e0a83f; --gold2:#f1c667; --ok:#67b784; --danger:#d96b6b; --info:#6fa5de; --violet:#a98fe0;
+  --bg:#12161d; --bg2:#0e1117; --surface:#1a2029; --surface2:#222a35; --surface3:#2a3340;
+  --line:#2a3340; --line2:#3a4554;
+  --text:#e8ecf2; --muted:#909cae; --dim:#5f6b80;
+  --gold:#e0a83f; --gold2:#f3c86a; --ok:#5fbf82; --danger:#e06c6c; --info:#6aa6e6; --violet:#a891e6; --teal:#4fc1b4;
+  --gold-a:rgba(224,168,63,.14); --ok-a:rgba(95,191,130,.14); --danger-a:rgba(224,108,108,.14); --info-a:rgba(106,166,230,.14); --violet-a:rgba(168,145,230,.14); --teal-a:rgba(79,193,180,.14);
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --r:6px;
+  --r:8px; --r2:12px;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.25);
+  --shadow2:0 18px 48px rgba(0,0,0,.5);
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
-h1{font-size:22px}h2{font-size:16px}h3{font-size:14px;color:var(--muted);font-weight:500}
+h1{font-size:22px;line-height:1.25}h2{font-size:15px}h3{font-size:14px;color:var(--muted);font-weight:500}
 code,.mono{font-family:var(--mono);font-size:12.5px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+code{background:var(--surface2);padding:1px 5px;border-radius:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+::selection{background:rgba(224,168,63,.35)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 
 /* ── shell ── */
-#login{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50}
-#login form{width:360px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px}
-#login h1{margin-bottom:4px}#login p{color:var(--muted);margin:0 0 18px}
-#app{display:none;grid-template-columns:216px 1fr;grid-template-rows:56px 1fr;height:100vh}
+#login{position:fixed;inset:0;display:grid;place-items:center;z-index:50;
+  background:radial-gradient(1200px 600px at 20% -10%,rgba(224,168,63,.12),transparent 60%),radial-gradient(900px 500px at 110% 110%,rgba(106,166,230,.10),transparent 60%),var(--bg2)}
+#login form{width:min(380px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:var(--shadow2);animation:pop .35s var(--ease)}
+#login .logo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+#login .logo span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1608;font-weight:700;font-size:17px}
+#login h1{margin-bottom:2px}#login p{color:var(--muted);margin:0 0 20px}
+#app{display:none;grid-template-columns:232px 1fr;grid-template-rows:60px 1fr;height:100vh}
 #app.on{display:grid}
-.brand{grid-row:1;grid-column:1;display:flex;align-items:center;gap:10px;padding:0 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.brand b{font-size:15px;letter-spacing:.06em}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(103,183,132,.2)}
-.brand i.off{background:var(--danger);box-shadow:0 0 0 3px rgba(217,107,107,.2)}
-nav{grid-row:2;grid-column:1;border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
-nav .grp{color:var(--dim);font-size:12px;padding:12px 10px 4px}
-nav a{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:var(--r);color:var(--text);font-weight:500}
-nav a:hover{background:var(--surface);text-decoration:none}
-nav a.on{background:var(--surface2);color:var(--gold2)}
-nav a .n{font-size:11.5px;color:var(--muted);background:var(--bg);padding:0 6px;border-radius:9px}
-header{grid-row:1;grid-column:2;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid var(--line)}
-main{grid-row:2;grid-column:2;overflow:auto;padding:22px 26px 60px}
+.brand{grid-row:1;grid-column:1;display:flex;align-items:center;gap:10px;padding:0 18px;background:var(--bg2);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brand .lg{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1608;font-weight:700;font-size:13px}
+.brand b{font-size:14px;letter-spacing:.12em}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(95,191,130,.2);margin-left:auto;flex:none}
+.brand i.off{background:var(--danger);box-shadow:0 0 0 3px rgba(224,108,108,.2);animation:pulse 1.2s infinite}
+nav{grid-row:2;grid-column:1;background:var(--bg2);border-right:1px solid var(--line);padding:10px 10px 24px;overflow:auto}
+nav .grp{color:var(--dim);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:16px 12px 6px}
+nav a{position:relative;display:flex;align-items:center;gap:10px;padding:7px 12px;margin:1px 0;border-radius:var(--r);color:var(--muted);font-weight:500;transition:background .15s,color .15s}
+nav a svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+nav a .lb{flex:1}
+nav a:hover{background:var(--surface);color:var(--text);text-decoration:none}
+nav a.on{background:var(--gold-a);color:var(--gold2)}
+nav a.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+nav a .n{font-size:11px;font-weight:600;color:#fff;background:var(--danger);padding:0 7px;border-radius:9px;line-height:18px}
+header{grid-row:1;grid-column:2;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(18,22,29,.85);backdrop-filter:blur(8px);z-index:10}
+main{grid-row:2;grid-column:2;overflow:auto;padding:24px 28px 72px}
+main > *{animation:fadeUp .25s var(--ease)}
+#navToggle{display:none}
 .cmd{position:relative;flex:1;max-width:640px}
-.cmd input{width:100%;height:36px;padding:0 12px 0 38px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.cmd input:focus{border-color:var(--gold)}
-.cmd svg{position:absolute;left:12px;top:10px;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2}
-.cmd kbd{position:absolute;right:10px;top:9px;font:11px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:16px}
-.cmd .drop{position:absolute;top:42px;left:0;right:0;background:var(--surface);border:1px solid var(--line2);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.4);z-index:20;overflow:hidden;display:none}
-.cmd .drop.on{display:block}
-.cmd .drop div{padding:9px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.cmd input{width:100%;height:38px;padding:0 44px 0 38px;background:var(--surface);border:1px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s}
+.cmd input:focus{border-color:var(--gold);background:var(--surface2)}
+.cmd svg{position:absolute;left:12px;top:11px;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2}
+.cmd kbd{position:absolute;right:10px;top:10px;font:11px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:4px;padding:0 6px;line-height:17px}
+.cmd .drop{position:absolute;top:44px;left:0;right:0;background:var(--surface);border:1px solid var(--line2);border-radius:10px;box-shadow:var(--shadow2);z-index:20;overflow:hidden;display:none;padding:4px}
+.cmd .drop.on{display:block;animation:pop .15s var(--ease)}
+.cmd .drop div{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border-radius:6px}
 .cmd .drop div:hover,.cmd .drop div.sel{background:var(--surface2)}
 .cmd .drop small{color:var(--muted)}
-header .me{color:var(--muted);font-size:13px;white-space:nowrap}
+header .me{color:var(--muted);font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 header .me b{color:var(--text);font-weight:500}
+header .me .clk{font-family:var(--mono);font-size:12px;color:var(--dim)}
 
 /* ── layout bits ── */
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.top p{color:var(--muted);margin:2px 0 0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.top p{color:var(--muted);margin:4px 0 0}
+.top > div > a.hint{display:inline-block;margin-bottom:4px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1100px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){#app{grid-template-columns:1fr}nav{display:none}.brand{display:none}header,main{grid-column:1}.g2,.g3,.g4{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.panel > h2,.panel > .ph{margin-bottom:12px}
-.ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.stat{padding:14px 16px}
-.stat .v{font-size:26px;font-weight:600;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
-.stat .l{color:var(--muted);font-size:13px}
+@media (max-width:1180px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  #app{grid-template-columns:1fr}.brand{display:none}header,main{grid-column:1}main{padding:18px 16px 60px}header{padding:0 12px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  #navToggle{display:inline-flex}
+  nav{position:fixed;top:60px;bottom:0;left:0;width:260px;z-index:30;transform:translateX(-100%);transition:transform .2s var(--ease);box-shadow:var(--shadow2)}
+  body.navOpen nav{transform:none}
+  body.navOpen::after{content:"";position:fixed;inset:60px 0 0 0;background:rgba(0,0,0,.45);z-index:25}
+  header .me{display:none}
+}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+.panel > h2,.panel > .ph{margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stat{padding:16px 18px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+.stat .v{font-size:26px;font-weight:600;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .l{color:var(--muted);font-size:12.5px;font-weight:500}
 .stat .s{color:var(--dim);font-size:12px;margin-top:6px}
-.stat.gold .v{color:var(--gold2)}.stat.ok .v{color:var(--ok)}.stat.danger .v{color:var(--danger)}.stat.info .v{color:var(--info)}
-.empty{color:var(--muted);padding:26px;text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+.stat.gold::before{background:var(--gold)}.stat.ok::before{background:var(--ok)}.stat.danger::before{background:var(--danger)}.stat.info::before{background:var(--info)}.stat.violet::before{background:var(--violet)}.stat.teal::before{background:var(--teal)}
+.stat.gold .v{color:var(--gold2)}.stat.ok .v{color:var(--ok)}.stat.danger .v{color:var(--danger)}.stat.info .v{color:var(--info)}.stat.violet .v{color:var(--violet)}.stat.teal .v{color:var(--teal)}
+.empty{color:var(--muted);padding:28px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r);background:rgba(255,255,255,.01)}
 .hint{color:var(--muted);font-size:12.5px}
-.warnbox{background:rgba(224,168,63,.1);border:1px solid rgba(224,168,63,.35);color:var(--gold2);padding:10px 14px;border-radius:var(--r);font-size:13px}
-.dangerbox{background:rgba(217,107,107,.1);border:1px solid rgba(217,107,107,.35);color:#f0a0a0;padding:10px 14px;border-radius:var(--r);font-size:13px}
+.warnbox,.dangerbox,.infobox,.okbox{padding:11px 14px;border-radius:var(--r);font-size:13px;border:1px solid}
+.warnbox{background:var(--gold-a);border-color:rgba(224,168,63,.35);color:var(--gold2)}
+.dangerbox{background:var(--danger-a);border-color:rgba(224,108,108,.35);color:#f2a7a7}
+.infobox{background:var(--info-a);border-color:rgba(106,166,230,.35);color:#a9cdf3}
+.okbox{background:var(--ok-a);border-color:rgba(95,191,130,.35);color:#9fdcb5}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted);padding:6px 0}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--gold);animation:spin .7s linear infinite;flex:none}
+.skel{border-radius:var(--r2);background:linear-gradient(90deg,var(--surface) 0,var(--surface2) 50%,var(--surface) 100%) 0 0/800px 100%;animation:shimmer 1.2s linear infinite;border:1px solid var(--line)}
 
 /* ── tables ── */
-.tw{overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
-th{color:var(--muted);font-weight:500;background:var(--surface2);position:sticky;top:0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+th{color:var(--muted);font-weight:500;font-size:12px;background:var(--surface2);position:sticky;top:0;z-index:1}
 tbody tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:rgba(255,255,255,.02)}
+tbody tr{transition:background .1s}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr.click{cursor:pointer}
-.pager{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-size:13px}
+tr.click:hover td:first-child{box-shadow:inset 2px 0 0 var(--gold)}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px}
 
 /* ── tags ── */
-.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
-.tag.ok{color:var(--ok);border-color:rgba(103,183,132,.4)}.tag.danger{color:var(--danger);border-color:rgba(217,107,107,.4)}
-.tag.gold{color:var(--gold2);border-color:rgba(224,168,63,.4)}.tag.info{color:var(--info);border-color:rgba(111,165,222,.4)}
-.tag.violet{color:var(--violet);border-color:rgba(169,143,224,.4)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;background:var(--surface2);color:var(--muted);border:1px solid var(--line2);line-height:18px;white-space:nowrap}
+.tag.ok{color:var(--ok);background:var(--ok-a);border-color:transparent}.tag.danger{color:var(--danger);background:var(--danger-a);border-color:transparent}
+.tag.gold{color:var(--gold2);background:var(--gold-a);border-color:transparent}.tag.info{color:var(--info);background:var(--info-a);border-color:transparent}
+.tag.violet{color:var(--violet);background:var(--violet-a);border-color:transparent}.tag.teal{color:var(--teal);background:var(--teal-a);border-color:transparent}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px;vertical-align:1px}
-.dot.on{background:var(--ok)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(95,191,130,.18)}
 
 /* ── forms ── */
-.f{display:flex;flex-direction:column;gap:4px}
-.f label{color:var(--muted);font-size:12.5px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label{color:var(--muted);font-size:12.5px;font-weight:500}
 .f .sub{color:var(--dim);font-size:12px}
-input[type=text],input[type=number],input[type=password],input[type=email],input[type=date],select,textarea{
-  background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;min-width:0;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+input[type=text],input[type=number],input[type=password],input[type=email],input[type=date],input[type=datetime-local],select,textarea{
+  background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);padding:8px 11px;min-width:0;width:100%;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(224,168,63,.15)}
+input[disabled],select[disabled]{opacity:.5}
 textarea{resize:vertical;min-height:80px}
 textarea.code{font-family:var(--mono);font-size:12.5px;min-height:300px;line-height:1.5}
-input.sm,select.sm{padding:5px 8px;width:auto}
-.check{display:flex;gap:8px;align-items:center;color:var(--text);cursor:pointer}
+input.sm,select.sm{padding:6px 9px;width:auto}
+.check{display:flex;gap:8px;align-items:center;color:var(--text);cursor:pointer;user-select:none}
 .check input{width:16px;height:16px;accent-color:var(--gold)}
-.btn{background:var(--surface2);border:1px solid var(--line2);border-radius:var(--r);padding:7px 13px;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:var(--muted)}
-.btn.p{background:var(--gold);border-color:var(--gold);color:#1c1a12}.btn.p:hover{background:var(--gold2)}
-.btn.d{border-color:rgba(217,107,107,.5);color:var(--danger)}.btn.d:hover{background:rgba(217,107,107,.12)}
-.btn.sm{padding:4px 9px;font-size:12.5px}
-.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--text)}
-.btn[disabled]{opacity:.5;cursor:default}
-.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:auto}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
-.tabs button.on{color:var(--text);border-bottom-color:var(--gold)}
-.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:13px}
-.kv dt{color:var(--muted)}.kv dd{margin:0}
+.btn{background:var(--surface2);border:1px solid var(--line2);border-radius:var(--r);padding:7px 14px;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .05s,color .15s;color:var(--text)}
+.btn:hover{border-color:var(--muted);background:var(--surface3);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:#1b1608;font-weight:600}.btn.p:hover{filter:brightness(1.07)}
+.btn.d{background:transparent;border-color:rgba(224,108,108,.5);color:var(--danger)}.btn.d:hover{background:var(--danger-a)}
+.btn.sm{padding:4px 10px;font-size:12.5px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--text);background:var(--surface2)}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.btn.busy{pointer-events:none;opacity:.75}
+.btn.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .6s linear infinite}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--gold2);border-bottom-color:var(--gold)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);padding:2px;gap:2px}
+.seg button{background:none;border:0;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button.on{background:var(--surface3);color:var(--text)}
+.salebox{margin-top:12px;border:1px solid rgba(79,193,180,.35);background:var(--teal-a);border-radius:var(--r);padding:12px 14px}
+.salebox .hint b{color:var(--text)}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2);margin-top:12px;transition:border-color .15s}
+.toggle:hover{border-color:var(--muted)}
+.toggle input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--line2);position:relative;cursor:pointer;flex:none;transition:background .15s;margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s var(--ease)}
+.toggle input:checked{background:var(--teal)}.toggle input:checked::after{transform:translateX(14px)}
+.toggle input[disabled]{opacity:.4;cursor:not-allowed}
+.toggle .t b{display:block;font-weight:500}.toggle .t small{color:var(--muted)}
 
 /* ── modal / toast ── */
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:40;padding:20px}
+#modal{position:fixed;inset:0;background:rgba(5,7,10,.6);backdrop-filter:blur(3px);display:none;place-items:center;z-index:40;padding:20px}
 #modal.on{display:grid}
-#modal .box{background:var(--surface);border:1px solid var(--line2);border-radius:10px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px}
-#modal .box.wide{width:min(860px,100%)}
-#modal h2{margin-bottom:14px}
-#modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+#modal .box{background:var(--surface);border:1px solid var(--line2);border-radius:14px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:24px;box-shadow:var(--shadow2);animation:pop .2s var(--ease)}
+#modal .box.wide{width:min(880px,100%)}
+#modal h2{margin-bottom:14px;font-size:17px}
+#modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 #toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:60}
-.toast{background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--ok);padding:10px 14px;border-radius:var(--r);min-width:260px;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.toast.err{border-left-color:var(--danger)}.toast.warn{border-left-color:var(--gold)}
+.toast{display:flex;align-items:flex-start;gap:10px;background:var(--surface2);border:1px solid var(--line2);padding:11px 14px;border-radius:10px;min-width:260px;max-width:440px;box-shadow:var(--shadow2);cursor:pointer;animation:pop .2s var(--ease)}
+.toast::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--ok-a);color:var(--ok)}
+.toast.err::before{content:"!";background:var(--danger-a);color:var(--danger)}.toast.warn::before{content:"!";background:var(--gold-a);color:var(--gold2)}
+.toast.out{opacity:0;transform:translateX(12px);transition:all .2s}
 
 /* ── charts ── */
 .chart{width:100%;height:170px;display:block}
 .chart rect{fill:var(--gold)}.chart rect.b{fill:var(--info)}.chart text{fill:var(--dim);font:10.5px var(--mono)}
 .chart line{stroke:var(--line)}
-.bars{display:flex;flex-direction:column;gap:6px}
-.bars div{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;font-size:13px}
-.bars span{height:10px;background:var(--gold);border-radius:3px;min-width:2px}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bars div{display:grid;grid-template-columns:130px 1fr 80px;gap:10px;align-items:center;font-size:13px}
+.bars span{height:10px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;min-width:3px}
 .bars small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 
 /* ── relatórios ── */
-.section-title{margin:24px 0 10px;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.section-title{display:flex;align-items:center;gap:10px;margin:28px 0 12px;color:var(--muted);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .delta{font-size:12px;font-weight:500;white-space:nowrap}
 .delta.up{color:var(--ok)}.delta.down{color:var(--danger)}.delta.flat{color:var(--muted)}
 .lchart{width:100%;height:auto;display:block}
@@ -152,31 +216,31 @@ input.sm,select.sm{padding:5px 8px;width:auto}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
 .spark{width:100%;height:34px;display:block;margin-top:8px}
 .verdict{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;align-items:center}
-.verdict .big{font-size:28px;font-weight:600;margin:2px 0}
-.verdict.up{border-color:rgba(103,183,132,.5)}.verdict.up .big{color:var(--ok)}
-.verdict.down{border-color:rgba(217,107,107,.5)}.verdict.down .big{color:var(--danger)}
+.verdict .big{font-size:30px;font-weight:600;margin:2px 0;letter-spacing:-.02em}
+.verdict.up{border-color:rgba(95,191,130,.45);background:linear-gradient(90deg,var(--ok-a),var(--surface) 45%)}.verdict.up .big{color:var(--ok)}
+.verdict.down{border-color:rgba(224,108,108,.45);background:linear-gradient(90deg,var(--danger-a),var(--surface) 45%)}.verdict.down .big{color:var(--danger)}
 .verdict.flat .big{color:var(--gold2)}
 .sinais{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 22px;font-size:13px}
 .sinais div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0}
 table.coh td.c,table.coh th.c{text-align:center;font-variant-numeric:tabular-nums;padding:6px 8px}
 .heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;font-size:10.5px}
-.heat > div{height:18px;border-radius:2px}
+.heat > div{height:18px;border-radius:3px}
 .heat .lb{color:var(--dim);font-family:var(--mono);text-align:center;line-height:18px}
-@media (max-width:760px){.verdict{grid-template-columns:1fr}}
+@media (max-width:860px){.verdict{grid-template-columns:1fr}}
 
 /* ── logs ── */
-#logbox{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);height:calc(100vh - 270px);overflow:auto;padding:8px 12px}
+#logbox{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);height:calc(100vh - 270px);overflow:auto;padding:8px 12px}
 #logbox div{white-space:pre-wrap;word-break:break-word;padding:1px 0;border-bottom:1px solid rgba(255,255,255,.02)}
 #logbox .t{color:var(--dim)}#logbox .lv{display:inline-block;width:52px}
 #logbox .debug .lv{color:var(--dim)}#logbox .info .lv{color:var(--info)}#logbox .warn .lv{color:var(--gold2)}
-#logbox .error{background:rgba(217,107,107,.06)}
+#logbox .error{background:rgba(224,108,108,.06)}
 </style>
 </head>
 <body>
 
 <div id="login">
   <form id="loginForm">
-    <h1>DECAY Master</h1>
+    <div class="logo"><span>D</span><div><h1>DECAY Master</h1></div></div>
     <p>Painel de administração do servidor</p>
     <div class="f"><label>Endereço do master</label><input type="text" id="loginUrl" placeholder="http://localhost:3000"></div>
     <div class="f" style="margin-top:10px"><label>Chave de administrador</label><input type="password" id="loginKey" autofocus placeholder="adminKey do master.config.json"></div>
@@ -186,16 +250,17 @@ table.coh td.c,table.coh th.c{text-align:center;font-variant-numeric:tabular-num
 </div>
 
 <div id="app">
-  <div class="brand"><i id="hb"></i><b>DECAY</b><span class="hint">master</span></div>
+  <div class="brand"><span class="lg">D</span><b>DECAY</b><span class="hint">master</span><i id="hb" title="Conexão com o master"></i></div>
   <nav id="nav"></nav>
   <header>
+    <button class="btn ghost sm" id="navToggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="cmd">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="cmd" type="text" placeholder="Buscar jogador por id, nick, e-mail, device ou pedido…" autocomplete="off">
       <kbd>/</kbd>
       <div class="drop" id="cmdDrop"></div>
     </div>
-    <div class="me"><b id="srvName">—</b> <span id="srvTime"></span></div>
+    <div class="me"><b id="srvName">—</b> <span id="srvTime" class="clk"></span></div>
     <button class="btn ghost sm" id="logout">Sair</button>
   </header>
   <main id="main"></main>
@@ -248,30 +313,53 @@ async function api(path, { method = "GET", body, silent } = {}) {
   return json;
 }
 
-function toast(msg, kind = "ok", ms = 3800) {
+function toast(msg, kind = "ok", ms = kind === "err" ? 6500 : 3800) {
   const el = document.createElement("div");
-  el.className = `toast ${kind}`; el.textContent = msg;
+  el.className = `toast ${kind}`;
+  el.setAttribute("role", kind === "err" ? "alert" : "status");
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  const fora = () => { el.classList.add("out"); setTimeout(() => el.remove(), 200); };
+  el.onclick = fora;
   $("#toasts").appendChild(el);
-  setTimeout(() => el.remove(), ms);
+  setTimeout(fora, ms);
 }
+const loadingHTML = (txt = "Carregando…") => `<div class="loading"><span class="spinner"></span>${esc(txt)}</div>`;
+const skeleton = () => `<div class="skel" style="height:44px;width:260px;margin-bottom:22px"></div>
+  <div class="grid g4">${'<div class="skel" style="height:104px"></div>'.repeat(4)}</div>
+  <div class="grid g2" style="margin-top:14px">${'<div class="skel" style="height:240px"></div>'.repeat(2)}</div>`;
 
-function modal(html, { wide } = {}) {
+// onClose: chamado uma vez quando o modal fecha por qualquer caminho (botão, Esc, clique fora, outro modal)
+let modalOnClose = null;
+function modal(html, { wide, onClose } = {}) {
+  const prev = modalOnClose; modalOnClose = null; prev?.();
+  modalOnClose = onClose || null;
   const box = $("#modalBox"); box.className = "box" + (wide ? " wide" : "");
   box.innerHTML = html; $("#modal").classList.add("on");
   const first = box.querySelector("input,select,textarea,button"); first && first.focus();
   return box;
 }
-function closeModal() { $("#modal").classList.remove("on"); $("#modalBox").innerHTML = ""; }
+function closeModal() {
+  $("#modal").classList.remove("on"); $("#modalBox").innerHTML = "";
+  const f = modalOnClose; modalOnClose = null; f?.();
+}
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeModal(); document.body.classList.remove("navOpen"); }
+  // Enter num campo do modal aciona o botão principal (exceto em textarea/select)
+  if (e.key === "Enter" && $("#modal").classList.contains("on") && /INPUT/.test(e.target.tagName) && e.target.type !== "checkbox") {
+    const pri = $("#modalBox .acts .btn.p, #modalBox .acts .btn.d:last-child");
+    if (pri && !pri.disabled) { e.preventDefault(); pri.click(); }
+  }
+});
 
 function confirmar(titulo, texto, { danger, okLabel = "Confirmar", campo } = {}) {
   return new Promise((resolve) => {
     const box = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--muted);margin:0">${texto}</p>
       ${campo ? `<div class="f" style="margin-top:14px"><label>${esc(campo.label)}</label><input type="text" id="cfField" value="${esc(campo.value || "")}" placeholder="${esc(campo.placeholder || "")}"></div>` : ""}
-      <div class="acts"><button class="btn" id="cfNo">Cancelar</button><button class="btn ${danger ? "d" : "p"}" id="cfYes">${esc(okLabel)}</button></div>`);
-    $("#cfNo", box).onclick = () => { closeModal(); resolve(null); };
-    $("#cfYes", box).onclick = () => { const v = campo ? $("#cfField", box).value : true; closeModal(); resolve(v); };
+      <div class="acts"><button class="btn" id="cfNo">Cancelar</button><button class="btn ${danger ? "d" : "p"}" id="cfYes">${esc(okLabel)}</button></div>`, { onClose: () => resolve(null) });
+    if (!campo && !danger) $("#cfYes", box).focus(); // em ações perigosas o foco fica no Cancelar
+    $("#cfNo", box).onclick = () => closeModal();
+    $("#cfYes", box).onclick = () => { const v = campo ? $("#cfField", box).value : true; resolve(v); closeModal(); };
   });
 }
 
@@ -279,7 +367,14 @@ function bindActions(root) {
   $$("[data-act]", root).forEach((el) => {
     el.addEventListener("click", (e) => {
       const fn = ACTIONS[el.dataset.act];
-      if (fn) { e.preventDefault(); fn(el.dataset, el); }
+      if (!fn) return;
+      e.preventDefault();
+      if (el.classList.contains("busy")) return; // evita clique duplo em ações que gravam
+      const ret = fn(el.dataset, el);
+      if (ret && typeof ret.then === "function" && el.tagName === "BUTTON") {
+        el.classList.add("busy");
+        ret.catch(() => {}).finally(() => el.classList.remove("busy"));
+      }
     });
   });
 }
@@ -326,9 +421,35 @@ const NAV = [
              ["packages","Pacotes DC"], ["popups","Pop-ups"]]],
 ["Sistema", [["config", "Configuração"], ["logs", "Logs"], ["audit", "Auditoria"]]],
 ];
+// ícones (traço 24×24) por item do menu
+const ICONS = {
+  overview: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  players: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>',
+  coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  bans: '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+  denuncias: '<path d="M5 21V4h11l-1.5 4L16 12H5"/>',
+  servers: '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  push: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  quests: '<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/>',
+  orders: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  reports: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  skins: '<path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/>',
+  bundles: '<path d="M3 8 12 3l9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+  promos: '<path d="M20.5 13.5 13.5 20.5a1.5 1.5 0 0 1-2.1 0L3 12V3h9l8.5 8.4a1.5 1.5 0 0 1 0 2.1z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+  roulette: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/>',
+  packages: '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/>',
+  popups: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 9h10M7 13h6"/>',
+  config: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.3 14H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
+  logs: '<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>',
+  audit: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+};
+const icon = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || '<circle cx="12" cy="12" r="3"/>'}</svg>`;
+const NAV_LABEL = Object.fromEntries(NAV.flatMap(([, items]) => items));
 function renderNav() {
-  $("#nav").innerHTML = NAV.map(([g, items]) => `<div class="grp">${g}</div>` + items.map(([id, l]) => `<a href="#/${id}" data-nav="${id}">${l}</a>`).join("")).join("");
+  $("#nav").innerHTML = NAV.map(([g, items]) => `<div class="grp">${g}</div>` + items.map(([id, l]) => `<a href="#/${id}" data-nav="${id}">${icon(id)}<span class="lb">${l}</span></a>`).join("")).join("");
 }
+$("#navToggle").onclick = () => document.body.classList.toggle("navOpen");
+$("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) document.body.classList.remove("navOpen"); });
 window.addEventListener("hashchange", route);
 function route() {
   const [, view = "overview", ...rest] = location.hash.replace(/^#\/?/, "").split("/");
@@ -337,7 +458,9 @@ function route() {
   $$("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === v));
   S.timers.splice(1).forEach(clearInterval); S.es?.close(); S.es = null;
   const fn = VIEWS[v] || VIEWS.overview;
-  $("#main").innerHTML = `<p class="hint">Carregando…</p>`;
+  document.title = `${NAV_LABEL[v] || "Visão geral"} · DECAY Master`;
+  $("#main").innerHTML = skeleton();
+  $("#main").scrollTop = 0;
   fn(...parts.slice(1)).catch((e) => { $("#main").innerHTML = `<div class="dangerbox">${esc(e.message)}</div>`; });
 }
 const VIEWS = {};
@@ -424,16 +547,136 @@ function hbars(rows, lk, vk, fmt = fmtN) {
   return `<div class="bars">${rows.map((r) => `<div><span class="hint" style="background:none;height:auto;color:var(--text)">${esc(r[lk] ?? "?")}</span><span style="width:${(r[vk] / max) * 100}%"></span><small>${fmt(r[vk])}</small></div>`).join("")}</div>`;
 }
 
+/* ═══════════════════════════════ venda manual de DC ═══════════════════════════════ */
+// DC vendido "por fora" (Pix direto etc.). Fica marcado no ledger e entra na receita dos relatórios.
+const METODOS_VENDA = [["pix", "Pix"], ["dinheiro", "Dinheiro"], ["transferencia", "Transferência"], ["cartao", "Cartão"], ["cripto", "Cripto"], ["outro", "Outro"]];
+const metodoNome = (m) => (METODOS_VENDA.find((x) => x[0] === m) || [, m || "?"])[1];
+// "15,90" | "15.90" | "R$ 1.234,56" | "20" → centavos; inválido → NaN
+function parseBRL(v) {
+  let t = String(v ?? "").trim().replace(/^R\$/i, "").replace(/\s/g, "");
+  if (!t) return NaN;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN;
+  return Math.round(parseFloat(t) * 100);
+}
+const centsToInput = (c) => (c / 100).toFixed(2).replace(".", ",");
+const metodoOpts = (sel = "pix") => METODOS_VENDA.map(([k, l]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${l}</option>`).join("");
+const saleTag = (l) => l.saleId ? `<span class="tag teal" title="${esc(l.saleNote || "")}">venda ${fmtBRL(l.saleCents)} · ${esc(metodoNome(l.saleMethod))}</span>` : "";
+const deltaCel = (l) => `<b style="color:${l.delta >= 0 ? "var(--ok)" : "var(--danger)"}">${l.delta > 0 ? "+" : ""}${fmtN(l.delta)} ${l.currency || "DC"}</b>`;
+const podeSerVenda = (l) => l.source === "admin" && (l.currency || "DC") === "DC" && l.delta > 0;
+
+// Colunas do ledger, com marcar/editar/desmarcar venda em créditos admin de DC.
+const LEDGER_ROWS = new Map();
+function ledgerTable(rows, { jogador = true, empty = "Sem movimentações." } = {}) {
+  rows.forEach((l) => LEDGER_ROWS.set(String(l.id), l));
+  return table([
+    { h: "Quando", f: (l) => fmtDT(l.createdAt) },
+    ...(jogador ? [{ h: "Jogador", f: (l) => playerLink(l.playerId, l.playerName) }] : []),
+    { h: "Δ", f: deltaCel, num: true },
+    { h: "Saldo após", f: (l) => fmtN(l.balance), num: true },
+    { h: "Origem", f: (l) => `<span class="tag">${esc(l.source)}</span> ${saleTag(l)}` },
+    { h: "Ref / motivo", f: (l) => `<span class="mono">${esc(l.refId || "—")}</span>` },
+    { h: "", f: (l) => !podeSerVenda(l) ? "" : l.saleId
+      ? `<button class="btn sm ghost" data-act="sale" data-lid="${l.id}">Editar venda</button><button class="btn sm ghost" data-act="unsale" data-lid="${l.id}">Desmarcar</button>`
+      : `<button class="btn sm ghost" data-act="sale" data-lid="${l.id}" title="Contabilizar este crédito como venda nos relatórios">Marcar como venda</button>` },
+  ], rows, { empty });
+}
+// Registra as ações de venda do ledger; `depois` recarrega a tela.
+function acoesVendaLedger(depois) {
+  ACTIONS.sale = (d) => new Promise((resolve) => {
+    const l = LEDGER_ROWS.get(d.lid);
+    if (!l) return resolve();
+    const box = modal(`<h2>${l.saleId ? "Editar venda manual" : "Marcar como venda"}</h2>
+      <p class="hint" style="margin:0 0 14px">Crédito de <b style="color:var(--gold2)">${fmtN(l.delta)} DC</b> para ${esc(l.playerName || l.playerId)} em ${fmtDT(l.createdAt)}. O valor entra na receita dos relatórios na data do crédito.</p>
+      <div class="grid g2"><div class="f"><label>Valor recebido (R$)</label><input type="text" inputmode="decimal" id="svVal" placeholder="ex.: 19,90" value="${l.saleId ? centsToInput(l.saleCents) : ""}"></div>
+        <div class="f"><label>Método</label><select id="svMet">${metodoOpts(l.saleMethod || "pix")}</select></div></div>
+      <div class="f" style="margin-top:10px"><label>Observação (opcional)</label><input type="text" id="svNote" maxlength="200" value="${esc(l.saleNote || "")}" placeholder="ex.: comprovante no WhatsApp"></div>
+      <div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn p" id="svGo">Salvar venda</button></div>`, { onClose: resolve });
+    $("#svVal", box).focus();
+    $("[data-x]", box).onclick = () => closeModal();
+    $("#svGo", box).onclick = async () => {
+      const priceCents = parseBRL($("#svVal", box).value);
+      if (!(priceCents > 0)) return toast("Informe o valor recebido, ex.: 19,90", "warn");
+      try {
+        await api(`/coins/ledger/${l.id}/sale`, { method: "POST", body: { priceCents, method: $("#svMet", box).value, note: $("#svNote", box).value } });
+        closeModal(); toast(`Venda de ${fmtBRL(priceCents)} registrada.`); depois();
+      } catch { /* api já avisou; o modal fica aberto para corrigir */ }
+    };
+  });
+  ACTIONS.unsale = async (d) => {
+    const l = LEDGER_ROWS.get(d.lid);
+    if (!l) return;
+    if (!(await confirmar("Desmarcar venda", `O crédito de ${fmtN(l.delta)} DC continua no saldo do jogador, mas os ${fmtBRL(l.saleCents)} saem da receita dos relatórios.`, { okLabel: "Desmarcar" }))) return;
+    await api(`/coins/ledger/${l.id}/sale`, { method: "DELETE" });
+    toast("Venda desmarcada."); depois();
+  };
+}
+
+// Formulário de ajuste de saldo com opção de registrar como venda. `px` = prefixo dos ids.
+function formAjuste(px, { playerId } = {}) {
+  return `
+    ${playerId == null ? `<div class="f"><label>playerId</label><input type="text" inputmode="numeric" id="${px}Id" placeholder="8 dígitos"></div><div style="height:10px"></div>` : ""}
+    <div class="grid g2"><div class="f"><label>Moeda</label><select id="${px}Cur"><option>DC</option><option>DS</option></select></div>
+      <div class="f"><label>Quantidade (±)</label><input type="number" id="${px}Delta" placeholder="ex.: 500 ou -200" step="1"></div></div>
+    <label class="toggle"><input type="checkbox" id="${px}Sale"><span class="t"><b>Foi uma venda</b><small>DC vendido por fora (Pix, dinheiro…): entra na receita dos relatórios</small></span></label>
+    <div class="salebox" id="${px}SaleBox" style="display:none">
+      <div class="grid g2"><div class="f"><label>Valor recebido (R$)</label><input type="text" inputmode="decimal" id="${px}Val" placeholder="ex.: 19,90"></div>
+        <div class="f"><label>Método</label><select id="${px}Met">${metodoOpts()}</select></div></div>
+      <div class="hint" id="${px}Prev" style="margin-top:8px">&nbsp;</div></div>
+    <div class="f" style="margin-top:10px"><label id="${px}ReasonL">Motivo</label><input type="text" id="${px}Reason" maxlength="200" placeholder="ex.: compensação bug #42"></div>
+    <div class="row" style="margin-top:14px"><label class="check" id="${px}NegL"><input type="checkbox" id="${px}Neg"> Permitir saldo negativo</label>
+      <button class="btn p" data-act="adjust" style="margin-left:auto">Aplicar</button></div>`;
+}
+function ligarAjuste(px, { playerId, onDone }) {
+  const el = (k) => $(`#${px}${k}`);
+  const sync = () => {
+    const venda = el("Sale").checked;
+    el("SaleBox").style.display = venda ? "" : "none";
+    if (venda) el("Cur").value = "DC";
+    el("Cur").disabled = venda;
+    el("Neg").disabled = venda; if (venda) el("Neg").checked = false;
+    el("NegL").style.opacity = venda ? ".45" : "";
+    el("ReasonL").textContent = venda ? "Observação (opcional)" : "Motivo";
+    el("Reason").placeholder = venda ? "ex.: comprador @nick, comprovante no WhatsApp" : "ex.: compensação bug #42";
+    const dc = +el("Delta").value, c = parseBRL(el("Val").value);
+    el("Prev").innerHTML = venda && dc > 0 && c > 0
+      ? `Venda de <b>${fmtN(dc)} DC</b> por <b>${fmtBRL(c)}</b> · ${fmtBRL((c * 1000) / dc)} por 1.000 DC`
+      : venda && dc < 0 ? `<span style="color:var(--danger)">Venda precisa de quantidade positiva.</span>` : "&nbsp;";
+  };
+  ["Sale", "Delta", "Val"].forEach((k) => { el(k).addEventListener("input", sync); el(k).addEventListener("change", sync); });
+  sync();
+  ACTIONS.adjust = async () => {
+    const id = playerId ?? parseInt(el("Id").value, 10);
+    if (!Number.isInteger(id) || id <= 0) return toast("Informe o playerId.", "warn");
+    const delta = Number(el("Delta").value);
+    if (!Number.isInteger(delta) || delta === 0) return toast("Informe uma quantidade inteira diferente de zero.", "warn");
+    const currency = el("Cur").value, venda = el("Sale").checked;
+    const body = { playerId: id, currency, delta, reason: el("Reason").value.trim(), allowNegative: el("Neg").checked, isSale: venda };
+    if (venda) {
+      if (delta <= 0) return toast("Venda precisa de quantidade positiva de DC.", "warn");
+      body.priceCents = parseBRL(el("Val").value);
+      if (!(body.priceCents > 0)) return toast("Informe o valor recebido, ex.: 19,90", "warn");
+      body.method = el("Met").value;
+      body.note = body.reason;
+      if (!(await confirmar("Registrar venda manual", `Creditar <b>${fmtN(delta)} DC</b> ao jogador <b>${id}</b> e registrar uma venda de <b>${fmtBRL(body.priceCents)}</b> (${esc(metodoNome(body.method))}) nos relatórios?`, { okLabel: "Creditar e registrar" }))) return;
+    } else if (Math.abs(delta) >= 10000 && !(await confirmar("Confirmar ajuste grande", `${delta > 0 ? "Creditar" : "Debitar"} <b>${fmtN(Math.abs(delta))} ${currency}</b> ${delta > 0 ? "ao" : "do"} jogador <b>${id}</b>?`, { okLabel: "Aplicar", danger: delta < 0 }))) return;
+    const r = await api("/coins/adjust", { method: "POST", body });
+    toast(venda ? `Venda registrada: ${fmtBRL(body.priceCents)}. Saldo DC agora ${fmtN(r.balance)}.` : `Player ${r.playerId}: saldo ${r.currency} agora ${fmtN(r.balance)}`);
+    onDone?.();
+  };
+}
+
 /* ═══════════════════════════════ VISÃO GERAL ═══════════════════════════════ */
 VIEWS.overview = async function () {
   const o = await api("/overview");
   const mp = o.vendas.mp, pl = o.vendas.play;
+  const mn = o.vendas.manual || { h24: { n: 0, c: 0 }, d7: { n: 0, c: 0 }, total: { n: 0, c: 0 } };
   setMain(`
   <div class="top"><div><h1>Visão geral</h1><p>Processo ativo há ${dur(o.uptime)} · ${o.memoriaMB} MB · FCM ${o.fcmEnabled ? "ativo" : "desligado"}</p></div>
     <div class="row"><a class="btn" href="#/logs">Ver logs</a><button class="btn" data-act="reload">Atualizar</button></div></div>
   <div class="grid g4">
     ${stat("Jogadores em servidores", fmtN(o.servidores.players), `${o.servidores.online}/${o.servidores.total} servidores online`, "ok")}
-    ${stat("Receita 24h (Mercado Pago)", fmtBRL(mp.h24.c), `${mp.h24.n} pedidos · 7d ${fmtBRL(mp.d7.c)} · total ${fmtBRL(mp.total.c)}`, "gold")}
+    ${stat("Receita 24h (MP + manual)", fmtBRL(mp.h24.c + mn.h24.c), `MP ${fmtBRL(mp.h24.c)} (${mp.h24.n}) · manual ${fmtBRL(mn.h24.c)} (${mn.h24.n}) · 7d ${fmtBRL(mp.d7.c + mn.d7.c)}`, "gold")}
     ${stat("Compras Play 24h", fmtN(pl.h24.n), `${fmtN(pl.h24.dc)} DC · 7d ${pl.d7.n} compras`, "info")}
     ${stat("Contas", fmtN(o.contas.total), `${o.contas.emails} e-mail · ${o.contas.guests} guest · +${o.contas.novas24h} hoje`)}
   </div>
@@ -457,7 +700,7 @@ VIEWS.overview = async function () {
         { h: "Quando", f: (l) => fmtDT(l.createdAt) },
         { h: "Jogador", f: (l) => playerLink(l.playerId, l.playerName) },
         { h: "Δ", f: (l) => `<b style="color:${l.delta >= 0 ? "var(--ok)" : "var(--danger)"}">${l.delta > 0 ? "+" : ""}${fmtN(l.delta)} ${l.currency || "DC"}</b>`, num: true },
-        { h: "Origem", f: (l) => `<span class="tag">${esc(l.source)}</span>` },
+        { h: "Origem", f: (l) => `<span class="tag">${esc(l.source)}</span> ${saleTag(l)}` },
       ], o.ledgerRecente, { empty: "Nenhuma movimentação ainda." })}</div>
   </div>
   ${o.play ? `<div class="panel" style="margin-top:14px"><div class="ph"><h2>Google Play Watcher</h2><span class="tag ${o.play.running ? "ok" : ""}">${o.play.running ? "rodando" : "parado"}</span></div>
@@ -572,10 +815,7 @@ async function playerDetail(id, tab = "resumo") {
   }
   if (tab === "saldo") body = `<div class="grid g2">
     <div class="panel"><h2>Ajustar saldo</h2><p class="hint" style="margin:0 0 12px">Positivo credita, negativo debita. Fica registrado no ledger com origem <code>admin</code>.</p>
-      <div class="grid g2"><div class="f"><label>Moeda</label><select id="ajCur"><option>DC</option><option>DS</option></select></div><div class="f"><label>Quantidade (±)</label><input type="number" id="ajDelta" placeholder="ex.: 500 ou -200"></div></div>
-      <div class="f" style="margin-top:10px"><label>Motivo</label><input type="text" id="ajReason" placeholder="ex.: compensação bug #42"></div>
-      <label class="check" style="margin-top:10px"><input type="checkbox" id="ajNeg"> Permitir saldo negativo</label>
-      <div class="row" style="margin-top:14px"><button class="btn p" data-act="adjust">Aplicar</button></div></div>
+      ${formAjuste("aj", { playerId: id })}</div>
     <div class="panel"><h2>Transferir para outro jogador</h2>
       <div class="grid g2"><div class="f"><label>Moeda</label><select id="trCur"><option>DC</option><option>DS</option></select></div><div class="f"><label>Quantidade</label><input type="number" id="trAmt" min="1"></div></div>
       <div class="f" style="margin-top:10px"><label>playerId de destino</label><input type="text" id="trTo" placeholder="8 dígitos"></div>
@@ -593,9 +833,11 @@ async function playerDetail(id, tab = "resumo") {
       { h: "Token", f: (o) => `<span class="mono" title="${esc(o.purchaseToken)}">${esc(o.purchaseToken.slice(0, 18))}…</span>` }, { h: "Produto", f: (o) => `${esc(o.productId)} ×${o.quantity}` },
       { h: "DC", f: (o) => fmtN(o.totalDC), num: true }, { h: "Status", f: (o) => statusTag(o.status) }, { h: "Ack", f: (o) => o.acknowledged ? "sim" : '<span class="tag gold">não</span>' },
       { h: "Criado", f: (o) => fmtDT(o.createdAt) }, { h: "", f: (o) => o.creditedAt && !o.voidedAt ? `<button class="btn sm d" data-act="revokeplay" data-token="${esc(o.purchaseToken)}">Estornar</button>` : "" }], d.ordersPlay, { empty: "Nenhuma compra Play." })}</div>`;
-  if (tab === "ledger") body = `<div class="panel"><h2>Ledger de moedas</h2>${table([
-      { h: "Quando", f: (l) => fmtDT(l.createdAt) }, { h: "Δ", f: (l) => `<b style="color:${l.delta >= 0 ? "var(--ok)" : "var(--danger)"}">${l.delta > 0 ? "+" : ""}${fmtN(l.delta)} ${l.currency || "DC"}</b>`, num: true },
-      { h: "Saldo após", f: (l) => fmtN(l.balance), num: true }, { h: "Origem", f: (l) => `<span class="tag">${esc(l.source)}</span>` }, { h: "Ref / motivo", f: (l) => `<span class="mono">${esc(l.refId || "—")}</span>` }], d.ledger, { empty: "Sem movimentações." })}</div>`;
+  if (tab === "ledger") {
+    const vendas = d.ledger.filter((l) => l.saleId);
+    body = `<div class="panel"><div class="ph"><h2>Ledger de moedas</h2>${vendas.length ? `<span class="tag teal">${vendas.length} venda(s) manual(is) · ${fmtBRL(vendas.reduce((a, l) => a + l.saleCents, 0))}</span>` : ""}</div>
+      ${ledgerTable(d.ledger, { jogador: false })}</div>`;
+  }
   if (tab === "devices") body = `<div class="panel"><h2>Dispositivos vistos</h2><p class="hint" style="margin:0 0 12px">Ao banir, todos estes device/hardware IDs e IPs entram na lista de bloqueio.</p>${table([
       { h: "Plataforma", f: (f) => `${esc(f.platform || "?")} <span class="hint">${esc(f.model || "")}</span>` }, { h: "deviceId", f: (f) => `<span class="mono">${esc(f.deviceId || "—")}</span>` },
       { h: "hardwareId", f: (f) => `<span class="mono">${esc(f.hardwareId || "—")}</span>` }, { h: "Último IP", f: (f) => `<span class="mono">${esc(f.ip || "—")}</span>` },
@@ -655,7 +897,8 @@ async function playerDetail(id, tab = "resumo") {
     reload();
   };
   ACTIONS.delete = async () => { const v = await confirmar("Excluir conta", `Digite <b>${a.playerId}</b> para confirmar. Esta ação não pode ser desfeita.`, { danger: true, okLabel: "Excluir", campo: { label: "playerId" } }); if (v === String(a.playerId)) { await api(`/players/${id}`, { method: "DELETE" }); toast("Conta excluída."); goto("#/players"); } else if (v !== null) toast("playerId não confere.", "warn"); };
-  ACTIONS.adjust = async () => { const delta = +$("#ajDelta").value; if (!delta) return toast("Informe a quantidade.", "warn"); const r = await api("/coins/adjust", { method: "POST", body: { playerId: id, currency: $("#ajCur").value, delta, reason: $("#ajReason").value, allowNegative: $("#ajNeg").checked } }); toast(`Saldo ${r.currency}: ${fmtN(r.balance)}`); reload(); };
+  if (tab === "saldo") ligarAjuste("aj", { playerId: id, onDone: () => reload() });
+  acoesVendaLedger(() => reload());
   ACTIONS.transfer = async () => { const r = await api("/coins/transfer", { method: "POST", body: { fromPlayerId: id, toPlayerId: +$("#trTo").value, currency: $("#trCur").value, amount: +$("#trAmt").value, reason: $("#trReason").value } }); toast(`Transferido. Saldo agora ${fmtN(r.balances.from)}.`); reload(); };
   ACTIONS.grant = async () => { const skinId = +$("#gSkin").value; if (!skinId) return; const r = await api(`/players/${id}/skins`, { method: "POST", body: { skinId } }); toast(r.jaPossuia ? "Já possuía." : "Skin concedida."); reload(); };
   ACTIONS.rmskin = async (dd) => { await api(`/players/${id}/skins/${dd.skin}`, { method: "DELETE" }); toast("Skin removida."); reload(); };
@@ -703,32 +946,48 @@ VIEWS.coins = async function () {
   const st = { playerId: "", source: "", currency: "", offset: 0, limit: 100 };
   async function load() {
     const r = await api(`/coins/ledger?playerId=${st.playerId}&source=${st.source}&currency=${st.currency}&limit=${st.limit}&offset=${st.offset}`);
-    $("#ledger").innerHTML = table([
-      { h: "Quando", f: (l) => fmtDT(l.createdAt) }, { h: "Jogador", f: (l) => playerLink(l.playerId, l.playerName) },
-      { h: "Δ", f: (l) => `<b style="color:${l.delta >= 0 ? "var(--ok)" : "var(--danger)"}">${l.delta > 0 ? "+" : ""}${fmtN(l.delta)} ${l.currency || "DC"}</b>`, num: true },
-      { h: "Saldo após", f: (l) => fmtN(l.balance), num: true }, { h: "Origem", f: (l) => `<span class="tag">${esc(l.source)}</span>` }, { h: "Ref / motivo", f: (l) => `<span class="mono">${esc(l.refId || "—")}</span>` },
-    ], r.rows) + pager(r.total, st.limit, st.offset, "page");
+    $("#ledger").innerHTML = ledgerTable(r.rows, { empty: st.source === "venda" ? "Nenhuma venda manual registrada." : "Nada por aqui." }) + pager(r.total, st.limit, st.offset, "page");
     bindActions($("#ledger"));
   }
-  setMain(`<div class="top"><div><h1>Moedas</h1><p>Ajustes, transferências e o ledger completo de DC e DS.</p></div></div>
+  async function loadVendas() {
+    const [d30, tudo] = await Promise.all([api("/coins/sales?days=30&limit=8", { silent: true }), api("/coins/sales?limit=1", { silent: true })]).catch(() => [null, null]);
+    const el = $("#vendasMan"); if (!el || !d30) return;
+    el.innerHTML = `<div class="grid g2" style="margin-bottom:12px">
+        ${stat("Últimos 30 dias", fmtBRL(d30.cents), `${fmtN(d30.total)} venda(s) · ${fmtN(d30.dc)} DC`, "teal")}
+        ${stat("Desde o início", fmtBRL(tudo.cents), `${fmtN(tudo.total)} venda(s) · ${fmtN(tudo.dc)} DC`)}</div>
+      ${table([
+        { h: "Quando", f: (v) => fmtDT(v.createdAt) },
+        { h: "Jogador", f: (v) => playerLink(v.playerId, v.playerName) },
+        { h: "DC", f: (v) => fmtN(v.amountDC), num: true },
+        { h: "Valor", f: (v) => `<b>${fmtBRL(v.priceCents)}</b>`, num: true },
+        { h: "Método", f: (v) => `<span class="tag teal">${esc(metodoNome(v.method))}</span>` },
+      ], d30.rows, { empty: "Nenhuma venda manual nos últimos 30 dias. Marque <b>Foi uma venda</b> ao creditar DC vendido por fora." })}`;
+  }
+  const recarregar = () => { load(); loadVendas(); };
+  setMain(`<div class="top"><div><h1>Moedas</h1><p>Ajustes, vendas manuais, transferências e o ledger completo de DC e DS.</p></div></div>
   <div class="grid g2" style="margin-bottom:14px">
-    <div class="panel"><h2>Ajustar saldo</h2><div class="grid g3">
-      <div class="f"><label>playerId</label><input type="text" id="aId"></div><div class="f"><label>Moeda</label><select id="aCur"><option>DC</option><option>DS</option></select></div><div class="f"><label>Quantidade (±)</label><input type="number" id="aDelta"></div></div>
-      <div class="f" style="margin-top:10px"><label>Motivo</label><input type="text" id="aReason"></div>
-      <div class="row" style="margin-top:12px"><label class="check"><input type="checkbox" id="aNeg"> Permitir negativo</label><button class="btn p" data-act="adjust" style="margin-left:auto">Aplicar</button></div></div>
+    <div class="panel"><h2>Ajustar saldo</h2>${formAjuste("a")}</div>
+    <div class="panel"><div class="ph"><h2>Vendas manuais</h2><button class="btn sm ghost" data-act="soVendas">Ver no ledger</button></div><div id="vendasMan">${loadingHTML()}</div></div>
     <div class="panel"><h2>Transferir entre contas</h2><div class="grid g3">
       <div class="f"><label>De (playerId)</label><input type="text" id="tFrom"></div><div class="f"><label>Para (playerId)</label><input type="text" id="tTo"></div><div class="f"><label>Moeda</label><select id="tCur"><option>DC</option><option>DS</option></select></div></div>
       <div class="grid g2" style="margin-top:10px"><div class="f"><label>Quantidade</label><input type="number" id="tAmt" min="1"></div><div class="f"><label>Motivo</label><input type="text" id="tReason"></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn p" data-act="transfer" style="margin-left:auto">Transferir</button></div></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn p" data-act="transfer" style="margin-left:auto">Transferir</button></div></div>
+    <div class="panel"><h2>Como registrar DC vendido por fora</h2><dl class="kv">
+      <dt>Venda nova</dt><dd>Em <b>Ajustar saldo</b>, marque <b>Foi uma venda</b> e informe o valor recebido. O DC é creditado e o valor entra na receita.</dd>
+      <dt>Crédito antigo</dt><dd>No ledger abaixo, use <b>Marcar como venda</b> em qualquer crédito de DC feito pelo admin.</dd>
+      <dt>Relatórios</dt><dd>Aparece como <span class="tag teal">Manual</span> em receita, compras, pagantes e ticket médio, e sai de "DC dado por admin".</dd></dl></div></div>
   <div class="panel"><div class="ph"><h2>Ledger</h2><div class="row">
-    <input type="text" id="lId" class="sm" placeholder="playerId" style="width:120px"><select id="lSrc" class="sm"><option value="">Toda origem</option><option>mercadopago</option><option>googleplay</option><option>googleplay_refund</option><option>admin</option></select>
+    <input type="text" id="lId" class="sm" placeholder="playerId" style="width:120px"><select id="lSrc" class="sm"><option value="">Toda origem</option><option value="venda">Vendas manuais</option><option>mercadopago</option><option>googleplay</option><option>googleplay_refund</option><option>admin</option><option>promo</option></select>
     <select id="lCur" class="sm"><option value="">DC e DS</option><option>DC</option><option>DS</option></select></div></div><div id="ledger"></div></div>`);
-  $("#lId").oninput = () => { st.playerId = $("#lId").value.trim(); st.offset = 0; load(); };
+  $("#lId").oninput = () => { clearTimeout(st.t); st.t = setTimeout(() => { st.playerId = $("#lId").value.trim(); st.offset = 0; load(); }, 250); };
   $("#lSrc").onchange = (e) => { st.source = e.target.value; st.offset = 0; load(); };
   $("#lCur").onchange = (e) => { st.currency = e.target.value; st.offset = 0; load(); };
   ACTIONS.page = (d) => { st.offset = Number(d.offset); load(); };
-  ACTIONS.adjust = async () => { const r = await api("/coins/adjust", { method: "POST", body: { playerId: +$("#aId").value, currency: $("#aCur").value, delta: +$("#aDelta").value, reason: $("#aReason").value, allowNegative: $("#aNeg").checked } }); toast(`Player ${r.playerId}: saldo ${r.currency} agora ${fmtN(r.balance)}`); load(); };
+  ligarAjuste("a", { onDone: recarregar });
+  acoesVendaLedger(recarregar);
+  ACTIONS.soVendas = () => { st.source = "venda"; st.offset = 0; $("#lSrc").value = "venda"; load(); $("#ledger").scrollIntoView({ behavior: "smooth", block: "start" }); };
   ACTIONS.transfer = async () => { await api("/coins/transfer", { method: "POST", body: { fromPlayerId: +$("#tFrom").value, toPlayerId: +$("#tTo").value, currency: $("#tCur").value, amount: +$("#tAmt").value, reason: $("#tReason").value } }); toast("Transferência concluída."); load(); };
+  loadVendas();
   await load();
 };
 
@@ -797,7 +1056,7 @@ VIEWS.bans = async function () {
   async function verContas(m) {
     md.sel = m.key;
     const box = $("#mdacc");
-    box.innerHTML = `<p class="hint" style="margin-top:12px">Carregando contas…</p>`;
+    box.innerHTML = `<div class="loading" style="margin-top:12px"><span class="spinner"></span>Carregando contas…</div>`;
     const r = await api(`/devices/search?model=${encodeURIComponent(m.model)}&exact=1`);
     if (!$("#mdacc")) return;
     box.innerHTML = `<h3 style="margin:16px 0 10px">Contas que usaram <span class="mono">${esc(m.model)}</span> (${fmtN(r.total)})</h3>` + table([
@@ -1121,7 +1380,7 @@ function renderLive(L) {
       <div class="s">${L.servidores} servidor(es) online · pico hoje ${fmtN(L.picoHoje)}</div>${sparkline(L.ultimaHora.map((x) => x.ccu))}</div>
     ${stat("Fizeram login hoje", fmtN(h.ativos), `${fmtN(h.logins)} logins · ${fmtN(h.jogaram)} entraram em partida · ontem ${fmtN(o.ativos)} ${deltaTag(h.ativos, o.ativos)}`, "info")}
     ${stat("Logaram ontem e voltaram hoje", pct(v.pct), `${fmtN(v.voltou)} de ${fmtN(v.base)} · dia ainda em andamento`, "ok")}
-    ${stat("Receita hoje", fmtBRL(h.receita), `${fmtN(h.compras)} compras · ${fmtN(h.pagantes)} pagantes · ontem ${fmtBRL(o.receita)} ${deltaTag(h.receita, o.receita)}`, "gold")}
+    ${stat("Receita hoje", fmtBRL(h.receita), `${fmtN(h.compras)} compras · ${fmtN(h.pagantes)} pagantes${h.receitaManual ? ` · manual ${fmtBRL(h.receitaManual)}` : ""} · ontem ${fmtBRL(o.receita)} ${deltaTag(h.receita, o.receita)}`, "gold")}
   </div>
   <div class="grid g2" style="margin-top:14px">
     ${stat("Tempo jogado hoje", fmtTempo(tp.hoje.segundos), `${fmtN(tp.hoje.jogadores || 0)} jogadores · ${fmtN(tp.hoje.sessoes || 0)} sessões · ontem inteiro ${fmtTempo(tp.ontem.segundos)}`, "gold")}
@@ -1132,8 +1391,8 @@ function renderLive(L) {
     ${table([
       { h: "Quando", f: (c) => `${ago(c.ts)} atrás` },
       { h: "Jogador", f: (c) => playerLink(c.playerId, c.playerName) },
-      { h: "Loja", f: (c) => `<span class="tag ${c.prov === "mp" ? "info" : "violet"}">${c.prov === "mp" ? "Mercado Pago" : "Google Play"}</span>` },
-      { h: "Pacote", f: (c) => `${esc(c.pacote)} <span class="hint">${fmtN(c.dc)} DC</span>` },
+      { h: "Loja", f: (c) => c.prov === "manual" ? `<span class="tag teal">Venda manual</span>` : `<span class="tag ${c.prov === "mp" ? "info" : "violet"}">${c.prov === "mp" ? "Mercado Pago" : "Google Play"}</span>` },
+      { h: "Pacote", f: (c) => `${c.prov === "manual" ? esc(metodoNome(c.pacote)) : esc(c.pacote)} <span class="hint">${fmtN(c.dc)} DC</span>` },
       { h: "Valor", f: (c) => (c.cents == null ? "—" : `${c.prov === "play" ? "~" : ""}${fmtBRL(c.cents)}`), num: true },
     ], L.ultimasCompras, { empty: "Nenhuma compra ainda." })}</div>`;
 }
@@ -1182,9 +1441,9 @@ function renderReports(G, s, p, top) {
 
   <div class="section-title">Monetização</div>
   <div class="grid g4">
-    ${kpi("Receita no período", A.receita, P.receita, nBRL, { cls: "gold", sub: `MP ${fmtBRL(A.receitaMp)} · Play ~${fmtBRL(A.receitaPlayEst)}` })}
+    ${kpi("Receita no período", A.receita, P.receita, nBRL, { cls: "gold", sub: `MP ${fmtBRL(A.receitaMp)} · Play ~${fmtBRL(A.receitaPlayEst)} · Manual ${fmtBRL(A.receitaManual || 0)}` })}
     ${kpi("Receita média/dia", A.receitaDia, P.receitaDia, nBRL, { cls: "gold" })}
-    ${kpi("Compras por dia", A.comprasDia, P.comprasDia, nDec, { sub: `${fmtN(A.compras)} no período (${A.comprasMp} MP · ${A.comprasPlay} Play)` })}
+    ${kpi("Compras por dia", A.comprasDia, P.comprasDia, nDec, { sub: `${fmtN(A.compras)} no período (${A.comprasMp} MP · ${A.comprasPlay} Play · ${A.comprasManual || 0} manual)` })}
     ${kpi("Pagantes únicos", A.pagantes, P.pagantes, nN, { sub: `${fmtN(A.novosPagantes)} pagaram pela 1ª vez` })}
     ${kpi("Conversão (pagantes/ativos)", A.conversao, P.conversao, (v) => pct(v, 2), { pp: true, semBase })}
     ${kpi("ARPDAU", A.arpdau, P.arpdau, nBRL, { sub: "receita por ativo por dia", semBase })}
@@ -1194,7 +1453,7 @@ function renderReports(G, s, p, top) {
 
   <div class="section-title">Desde o início</div>
   <div class="grid g4">
-    ${stat("Receita total", fmtBRL(T.receita), `MP ${fmtBRL(T.receitaMp)} (${fmtN(T.pedidosMp)} pedidos) · Play ~${fmtBRL(T.receitaPlayEst)} (${fmtN(T.comprasPlay)})`, "gold")}
+    ${stat("Receita total", fmtBRL(T.receita), `MP ${fmtBRL(T.receitaMp)} (${fmtN(T.pedidosMp)} pedidos) · Play ~${fmtBRL(T.receitaPlayEst)} (${fmtN(T.comprasPlay)}) · Manual ${fmtBRL(T.receitaManual || 0)} (${fmtN(T.vendasManual || 0)})`, "gold")}
     ${stat("Contas criadas", fmtN(T.contas), `desde ${fmtD(T.primeiraConta)}`)}
     ${stat("Pagantes (todos)", fmtN(T.pagantes), `${pct(T.contas ? T.pagantes / T.contas : null, 2)} das contas`)}
     ${stat("DC em circulação", fmtN(T.dcCirculacao), `receita por conta ${T.contas ? fmtBRL(T.receita / T.contas) : "—"}`)}
@@ -1215,6 +1474,7 @@ function renderReports(G, s, p, top) {
       { name: "Total", values: col("receita"), color: C.gold, w: 2.5 },
       { name: "Mercado Pago", values: col("receitaMp"), color: C.info },
       { name: "Play (estimado)", values: col("receitaPlayEst"), color: C.violet },
+      { name: "Venda manual", values: col("receitaManual"), color: "var(--teal)" },
     ], { fmt: brlCurto }))}
     ${painel("Compras e pagantes por dia", lineChart(lab, [
       { name: "Compras", values: col("compras"), color: C.gold, w: 2.5 },
@@ -1228,7 +1488,7 @@ function renderReports(G, s, p, top) {
     ${painel("Economia de DC", lineChart(lab, [
       { name: "DC comprado", values: col("dcComprado"), color: C.gold, w: 2.5 },
       { name: "DC gasto em skins (est.)", values: col("dcGastoSkins"), color: C.danger },
-      { name: "DC dado por admin", values: col("dcAdmin"), color: C.dim, dashed: true },
+      { name: "DC dado por admin (sem vendas)", values: col("dcAdmin"), color: C.dim, dashed: true },
     ], { fmt: nN }))}
   </div>
 
@@ -1241,7 +1501,8 @@ function renderReports(G, s, p, top) {
   <div class="section-title">Loja e jogadores</div>
   <div class="grid g2">
     ${painel("Funil de pedidos MP", hbars(s.funil, "status", "n"))}
-    ${painel("Métodos de pagamento", hbars(s.metodos, "metodo", "cents", fmtBRL))}
+    ${painel("Métodos de pagamento (MP)", hbars(s.metodos, "metodo", "cents", fmtBRL))}
+    ${painel("Vendas manuais por método", hbars((s.metodosManual || []).map((x) => ({ ...x, nome: `${metodoNome(x.metodo)} (${x.n})` })), "nome", "cents", fmtBRL))}
     ${painel("Pacotes mais vendidos (MP)", hbars(s.porPacote, "packageId", "n"))}
     ${painel("Pacotes mais vendidos (Play)", hbars(s.porPacotePlay, "packageId", "n"))}
     ${painel("Skins mais adquiridas", hbars(s.skins.map((x) => ({ ...x, skin: `skin ${x.skinId}` })), "skin", "n"))}
@@ -1329,8 +1590,8 @@ VIEWS.reports = async function () {
     <div class="row"><span id="liveBadge" class="tag">conectando…</span>
       <select id="rdays" class="sm">${[7, 14, 30, 60, 90, 180, 365].map((d) => `<option value="${d}" ${d === days ? "selected" : ""}>${d} dias</option>`).join("")}</select>
       <button class="btn" data-act="csvdia">CSV diário</button><button class="btn" data-act="csvtempo">CSV de tempo</button><button class="btn" data-act="csv">CSV de vendas</button></div></div>
-    <div id="live"><p class="hint">Conectando ao vivo…</p></div>
-    <div id="rep"><p class="hint">Calculando relatórios…</p></div>
+    <div id="live"><div class="loading"><span class="spinner"></span>Conectando ao vivo…</div></div>
+    <div id="rep"><div class="loading"><span class="spinner"></span>Calculando relatórios…</div></div>
     <div id="repTempo"></div>`);
 
   const badge = (ok, txt) => {
@@ -1363,15 +1624,15 @@ VIEWS.reports = async function () {
   $("#rdays").onchange = (e) => {
     days = +e.target.value;
     sessionStorage.setItem("decay.repDays", days);
-    $("#rep").innerHTML = `<p class="hint">Calculando relatórios…</p>`;
+    $("#rep").innerHTML = `<div class="loading"><span class="spinner"></span>Calculando relatórios…</div>`;
     $("#repTempo").innerHTML = "";
     load();
   };
 
   ACTIONS.csvdia = () => {
     if (!G) return;
-    const cols = ["day", "dau", "media7", "jogaram", "novos", "retornantes", "ressurgidos", "retornoPct", "comprasMp", "comprasPlay",
-      "receitaMp", "receitaPlayEst", "receita", "pagantes", "novosPagantes", "ccuPico", "ccuMedio", "dcComprado", "dcGastoSkins", "dcAdmin"];
+    const cols = ["day", "dau", "media7", "jogaram", "novos", "retornantes", "ressurgidos", "retornoPct", "comprasMp", "comprasPlay", "comprasManual",
+      "receitaMp", "receitaPlayEst", "receitaManual", "receita", "pagantes", "novosPagantes", "ccuPico", "ccuMedio", "dcComprado", "dcGastoSkins", "dcAdmin"];
     const lines = [cols.join(";"), ...G.serie.map((r) => cols.map((c) => (r[c] == null ? "" : String(r[c]).replace(".", ","))).join(";"))];
     baixarCSV(lines, `diario-${days}d.csv`);
   };
@@ -1382,13 +1643,20 @@ VIEWS.reports = async function () {
     baixarCSV(lines, `tempo-${days}d.csv`);
   };
   ACTIONS.csv = async () => {
-    const r = await api(`/orders?provider=mp&status=approved&hours=${days * 24}&limit=500`);
-    const lines = ["orderId;playerId;playerName;packageId;totalDC;priceBRL;paymentMethod;createdAt;creditedAt",
-      ...r.rows.map((o) => [o.orderId, o.playerId, o.playerName || "", o.packageId, o.amountDC + o.bonusDC,
+    const [r, m] = await Promise.all([
+      api(`/orders?provider=mp&status=approved&hours=${days * 24}&limit=500`),
+      api(`/coins/sales?days=${days}&limit=500`),
+    ]);
+    const cel = (v) => String(v ?? "").replace(/[;\r\n]/g, " ");
+    const lines = ["origem;id;playerId;playerName;packageId;totalDC;priceBRL;paymentMethod;createdAt;creditedAt;obs",
+      ...r.rows.map((o) => ["mercadopago", o.orderId, o.playerId, cel(o.playerName), o.packageId, o.amountDC + o.bonusDC,
         (o.priceCents / 100).toFixed(2).replace(".", ","), o.paymentMethod || "",
-        new Date(o.createdAt * 1000).toISOString(), o.creditedAt ? new Date(o.creditedAt * 1000).toISOString() : ""].join(";"))];
-    baixarCSV(lines, `vendas-mp-${days}d.csv`);
-    if (r.total > 500) toast("Exportados os 500 mais recentes.", "warn");
+        new Date(o.createdAt * 1000).toISOString(), o.creditedAt ? new Date(o.creditedAt * 1000).toISOString() : "", ""].join(";")),
+      ...m.rows.map((v) => ["manual", `manual_${v.id}`, v.playerId, cel(v.playerName), "", v.amountDC,
+        (v.priceCents / 100).toFixed(2).replace(".", ","), v.method || "",
+        new Date(v.createdAt * 1000).toISOString(), new Date(v.createdAt * 1000).toISOString(), cel(v.note)].join(";"))];
+    baixarCSV(lines, `vendas-${days}d.csv`);
+    if (r.total > 500 || m.total > 500) toast("Exportados no máximo os 500 mais recentes de cada origem.", "warn");
   };
 
   await load();
@@ -1959,7 +2227,7 @@ VIEWS.roulette = async function (tab = "config") {
       <select id="rsId" class="sm">${ids.map((id) => `<option ${id === st.statId ? "selected" : ""}>${esc(id)}</option>`).join("")}</select>
       <select id="rsDays" class="sm">${[1, 7, 14, 30, 90, 365].map((n) => `<option value="${n}" ${n === st.statDays ? "selected" : ""}>${n === 1 ? "Hoje" : `${n} dias`}</option>`).join("")}</select>
       <button class="btn sm" data-act="rstats">Atualizar</button></div>
-      <div id="rsOut"><p class="hint">Carregando…</p></div>`;
+      <div id="rsOut"><div class="loading"><span class="spinner"></span>Carregando…</div></div>`;
     $("#rsId").onchange = (e) => { st.statId = e.target.value; paintStats(); };
     $("#rsDays").onchange = (e) => { st.statDays = +e.target.value; paintStats(); };
     bindActions(body);
@@ -2611,7 +2879,7 @@ VIEWS.quests = async function (tab = "missoes", arg) {
         <input type="text" id="qsPer" class="sm mono" style="width:140px" value="${esc(per)}" ${st.statCat === "initial" ? "disabled" : ""} placeholder="2026-W43">
         <button class="btn sm" data-act="qstats">Atualizar</button>
         <span class="hint">Formatos: diária 2026-10-21, semanal 2026-W43, mensal 2026-10.</span></div>
-      <div id="qsOut"><p class="hint">Carregando…</p></div>`;
+      <div id="qsOut"><div class="loading"><span class="spinner"></span>Carregando…</div></div>`;
     $("#qsCat").onchange = (e) => { st.statCat = e.target.value; st.statPeriod = ""; pintarStats(); };
     $("#qsPer").onchange = (e) => { st.statPeriod = e.target.value.trim(); pintarStats(); };
     bindActions(body);
@@ -2652,7 +2920,7 @@ VIEWS.quests = async function (tab = "missoes", arg) {
         <select id="qjLang" class="sm"><option value="" ${st.playerLang ? "" : "selected"}>Idioma da conta</option>${QLANG.map(([k, l]) => `<option value="${k}" ${k === st.playerLang ? "selected" : ""}>${l}</option>`).join("")}</select>
         <button class="btn sm p" data-act="qjopen">Abrir</button>
         <span class="hint">Mostra exatamente o que o jogador recebe, no idioma escolhido.</span></div>
-      <div id="qjOut">${st.playerId ? '<p class="hint">Carregando…</p>' : '<div class="empty">Informe um playerId para ver e ajustar as missões dele.</div>'}</div>`;
+      <div id="qjOut">${st.playerId ? '<div class="loading"><span class="spinner"></span>Carregando…</div>' : '<div class="empty">Informe um playerId para ver e ajustar as missões dele.</div>'}</div>`;
     $("#qjId").onkeydown = (e) => { if (e.key === "Enter") ACTIONS.qjopen(); };
     $("#qjLang").onchange = (e) => { st.playerLang = e.target.value; if (st.playerId) pintarJogador(); };
     bindActions(body);

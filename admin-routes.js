@@ -417,7 +417,9 @@ function montarRelatorioCrescimento(ctx, days) {
   const PAGAMENTOS = `
     SELECT playerId, creditedAt ts FROM dc_orders WHERE status='approved' AND creditedAt IS NOT NULL
     UNION ALL
-    SELECT playerId, creditedAt ts FROM play_orders WHERE status='credited' AND creditedAt IS NOT NULL`;
+    SELECT playerId, creditedAt ts FROM play_orders WHERE status='credited' AND creditedAt IS NOT NULL
+    UNION ALL
+    SELECT playerId, createdAt ts FROM manual_sales`;
 
   // ── séries por dia (período anterior + atual, só dias completos) ──
   const dau = mapa(q(`SELECT day, COUNT(*) dau, COALESCE(SUM(played),0) jogaram, COALESCE(SUM(logins),0) logins
@@ -459,8 +461,13 @@ function montarRelatorioCrescimento(ctx, days) {
       AND EXISTS (SELECT 1 FROM accounts c
                   WHERE c.playerId = a.playerId AND date(c.createdAt, 'unixepoch', ?) < date(a.day, '-7 day'))
     GROUP BY a.day`, diasPrev[0], hoje, m));
-  const dcAdmin = mapa(q(`SELECT date(createdAt,'unixepoch',?) day, COALESCE(SUM(delta),0) n FROM dc_ledger
-                          WHERE source='admin' AND delta > 0 AND currency='DC' AND createdAt >= ? AND createdAt < ?
+  const manual = mapa(q(`SELECT date(createdAt,'unixepoch',?) day, COUNT(*) n, COALESCE(SUM(priceCents),0) cents,
+                               COALESCE(SUM(amountDC),0) dc
+                        FROM manual_sales WHERE createdAt >= ? AND createdAt < ? GROUP BY day`, m, iniPrev, hoje0));
+  // DC dado de graça pelo admin (créditos marcados como venda manual ficam fora)
+  const dcAdmin = mapa(q(`SELECT date(l.createdAt,'unixepoch',?) day, COALESCE(SUM(l.delta),0) n FROM dc_ledger l
+                          WHERE l.source='admin' AND l.delta > 0 AND l.currency='DC' AND l.createdAt >= ? AND l.createdAt < ?
+                            AND NOT EXISTS (SELECT 1 FROM manual_sales s WHERE s.ledgerId = l.id)
                           GROUP BY day`, m, iniPrev, hoje0));
   const gasto = new Map();
   for (const r of q(`SELECT date(acquiredAt,'unixepoch',?) day, skinId, COUNT(*) n FROM skins
@@ -474,6 +481,7 @@ function montarRelatorioCrescimento(ctx, days) {
 
   const linha = (day) => {
     const d = dau.get(day), mm = mp.get(day), pp = play.get(day), c = ccu.get(day), v = voltou.get(day), g = gasto.get(day);
+    const mn = manual.get(day);
     const dauN = d?.dau || 0, novosN = novos.get(day)?.n || 0;
     const retornoMaduro = day < ontem && v?.base > 0; // o dia seguinte precisa estar fechado
     return {
@@ -490,13 +498,15 @@ function montarRelatorioCrescimento(ctx, days) {
       retornoPct: retornoMaduro ? v.voltou / v.base : null,
       comprasMp: mm?.n || 0,
       comprasPlay: pp?.n || 0,
-      compras: (mm?.n || 0) + (pp?.n || 0),
+      comprasManual: mn?.n || 0,
+      compras: (mm?.n || 0) + (pp?.n || 0) + (mn?.n || 0),
       receitaMp: mm?.cents || 0,
       receitaPlayEst: pp?.cents || 0,
-      receita: (mm?.cents || 0) + (pp?.cents || 0),
+      receitaManual: mn?.cents || 0,
+      receita: (mm?.cents || 0) + (pp?.cents || 0) + (mn?.cents || 0),
       pagantes: pagantes.get(day)?.n || 0,
       novosPagantes: novosPagantes.get(day)?.n || 0,
-      dcComprado: (mm?.dc || 0) + (pp?.dc || 0),
+      dcComprado: (mm?.dc || 0) + (pp?.dc || 0) + (mn?.dc || 0),
       dcAdmin: dcAdmin.get(day)?.n || 0,
       dcGastoSkins: g?.DC || 0,
       dsGastoSkins: g?.DS || 0,
@@ -534,11 +544,13 @@ function montarRelatorioCrescimento(ctx, days) {
       receita,
       receitaMp: soma("receitaMp"),
       receitaPlayEst: soma("receitaPlayEst"),
+      receitaManual: soma("receitaManual"),
       receitaDia: receita / n,
       compras,
       comprasDia: compras / n,
       comprasMp: soma("comprasMp"),
       comprasPlay: soma("comprasPlay"),
+      comprasManual: soma("comprasManual"),
       pagantes: pag,
       novosPagantes: soma("novosPagantes"),
       conversao: ativos ? pag / ativos : null,
@@ -614,6 +626,7 @@ function montarRelatorioCrescimento(ctx, days) {
     comprasPlay += x.n;
     receitaPlayEst += (preco.get(x.productId) || 0) * (x.qn || x.n);
   }
+  const manTot = one(`SELECT COUNT(*) n, COALESCE(SUM(priceCents),0) c FROM manual_sales`);
   const totais = {
     contas: one(`SELECT COUNT(*) c FROM accounts`).c,
     primeiraConta: one(`SELECT MIN(createdAt) c FROM accounts`).c,
@@ -621,7 +634,9 @@ function montarRelatorioCrescimento(ctx, days) {
     receitaMp: mpTot.c,
     comprasPlay,
     receitaPlayEst,
-    receita: mpTot.c + receitaPlayEst,
+    vendasManual: manTot.n,
+    receitaManual: manTot.c,
+    receita: mpTot.c + receitaPlayEst + manTot.c,
     pagantes: one(`SELECT COUNT(DISTINCT playerId) c FROM (${PAGAMENTOS})`).c,
     dcCirculacao: one(`SELECT COALESCE(SUM(balanceDC),0) c FROM accounts`).c,
   };
@@ -657,21 +672,27 @@ function snapshotAoVivo(ctx) {
       playN += x.n;
       playC += (preco.get(x.productId) || 0) * (x.qn || x.n);
     }
+    const man = db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(priceCents),0) c FROM manual_sales
+                            WHERE createdAt >= ? AND createdAt < ?`).get(a, b);
     const pag = db.prepare(`SELECT COUNT(DISTINCT playerId) c FROM (
         SELECT playerId FROM dc_orders WHERE status='approved' AND creditedAt >= ? AND creditedAt < ?
         UNION ALL
-        SELECT playerId FROM play_orders WHERE status='credited' AND creditedAt >= ? AND creditedAt < ?)`).get(a, b, a, b).c;
+        SELECT playerId FROM play_orders WHERE status='credited' AND creditedAt >= ? AND creditedAt < ?
+        UNION ALL
+        SELECT playerId FROM manual_sales WHERE createdAt >= ? AND createdAt < ?)`).get(a, b, a, b, a, b).c;
     return {
       ativos: at.c,
       logins: at.l,
       jogaram: at.j,
       novos: db.prepare(`SELECT COUNT(*) c FROM accounts WHERE createdAt >= ? AND createdAt < ?`).get(a, b).c,
-      compras: mp.n + playN,
+      compras: mp.n + playN + man.n,
       comprasMp: mp.n,
       comprasPlay: playN,
-      receita: mp.c + playC,
+      comprasManual: man.n,
+      receita: mp.c + playC + man.c,
       receitaMp: mp.c,
       receitaPlayEst: playC,
+      receitaManual: man.c,
       pagantes: pag,
     };
   };
@@ -697,6 +718,9 @@ function snapshotAoVivo(ctx) {
       SELECT 'play', p.playerId, a.playerName, p.productId, NULL, p.totalDC, p.creditedAt
       FROM play_orders p LEFT JOIN accounts a ON a.playerId = p.playerId
       WHERE p.status='credited' AND p.creditedAt IS NOT NULL
+      UNION ALL
+      SELECT 'manual', s.playerId, a.playerName, s.method, s.priceCents, s.amountDC, s.createdAt
+      FROM manual_sales s LEFT JOIN accounts a ON a.playerId = s.playerId
     ) ORDER BY ts DESC LIMIT 8`).all()
     .map((c) => (c.prov === "play" ? { ...c, cents: preco.get(c.pacote) ?? null } : c));
 
@@ -1056,6 +1080,20 @@ function registrarRotasAdmin(app, deps) {
       createdAt INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_admin_audit_created ON admin_audit(createdAt);
+    -- DC vendido "por fora" (Pix direto, etc.) e creditado manualmente pelo admin.
+    -- Cada venda aponta para a linha do ledger que creditou o DC (1:1).
+    CREATE TABLE IF NOT EXISTS manual_sales (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      ledgerId   INTEGER UNIQUE,
+      playerId   INTEGER NOT NULL,
+      amountDC   INTEGER NOT NULL,
+      priceCents INTEGER NOT NULL,
+      method     TEXT,
+      note       TEXT,
+      createdAt  INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_manual_sales_created ON manual_sales(createdAt);
+    CREATE INDEX IF NOT EXISTS idx_manual_sales_player ON manual_sales(playerId);
   `);
   const ledgerCols = db.prepare(`PRAGMA table_info(dc_ledger)`).all().map((c) => c.name);
   if (!ledgerCols.includes("currency")) {
@@ -1161,6 +1199,8 @@ function registrarRotasAdmin(app, deps) {
     const mpTotal = db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(priceCents),0) c FROM dc_orders WHERE status='approved'`).get();
     const play24 = db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(totalDC),0) dc FROM play_orders WHERE status='credited' AND creditedAt >= ?`).get(d1);
     const play7 = db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(totalDC),0) dc FROM play_orders WHERE status='credited' AND creditedAt >= ?`).get(d7);
+    const manQ = db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(priceCents),0) c, COALESCE(SUM(amountDC),0) dc FROM manual_sales WHERE createdAt >= ?`);
+    const manual = { h24: manQ.get(d1), d7: manQ.get(d7), total: manQ.get(0) };
     const review = db.prepare(`SELECT COUNT(*) c FROM dc_orders WHERE status='review'`).get().c;
     const pendentes = db.prepare(`SELECT COUNT(*) c FROM dc_orders WHERE status='pending' AND expiresAt > ?`).get(now).c;
     const skinsVendidas = db.prepare(`SELECT COUNT(*) c FROM skins WHERE acquiredAt >= ?`).get(d7).c;
@@ -1172,7 +1212,8 @@ function registrarRotasAdmin(app, deps) {
     const playersEmServidores = servers.filter((s) => s.online).reduce((a, s) => a + (s.playersOnline || 0), 0);
 
     const ledgerRecente = db.prepare(
-      `SELECT l.*, a.playerName FROM dc_ledger l LEFT JOIN accounts a ON a.playerId = l.playerId
+      `SELECT l.*, a.playerName, s.id saleId, s.priceCents saleCents, s.method saleMethod, s.note saleNote FROM dc_ledger l LEFT JOIN accounts a ON a.playerId = l.playerId
+       LEFT JOIN manual_sales s ON s.ledgerId = l.id
        ORDER BY l.id DESC LIMIT 12`,
     ).all();
 
@@ -1184,6 +1225,7 @@ function registrarRotasAdmin(app, deps) {
       vendas: {
         mp: { h24: mp24, d7: mp7, total: mpTotal },
         play: { h24: play24, d7: play7 },
+        manual,
         review, pendentes, skinsVendidas7d: skinsVendidas,
       },
       servidores: {
@@ -1290,7 +1332,8 @@ function registrarRotasAdmin(app, deps) {
     const sessions = db.prepare(`SELECT sessionId, deviceId, expiresAt, createdAt FROM sessions WHERE playerId = ?`).all(id);
     const ordersMp = db.prepare(`SELECT * FROM dc_orders WHERE playerId = ? ORDER BY createdAt DESC LIMIT 50`).all(id);
     const ordersPlay = db.prepare(`SELECT * FROM play_orders WHERE playerId = ? ORDER BY createdAt DESC LIMIT 50`).all(id);
-    const ledger = db.prepare(`SELECT * FROM dc_ledger WHERE playerId = ? ORDER BY id DESC LIMIT 100`).all(id);
+    const ledger = db.prepare(`SELECT l.*, s.id saleId, s.priceCents saleCents, s.method saleMethod, s.note saleNote FROM dc_ledger l LEFT JOIN manual_sales s ON s.ledgerId = l.id
+                               WHERE l.playerId = ? ORDER BY l.id DESC LIMIT 100`).all(id);
     const fp = banStore.fingerprints.get(String(id)) || null;
     const bans = banStore.listBans(false).filter((b) => String(b.playerId) === String(id));
     const pushTokens = pushStore.getTokensForPlayer(id).map((t) => ({ ...t, token: `${t.token.slice(0, 14)}…` }));
@@ -1380,7 +1423,7 @@ function registrarRotasAdmin(app, deps) {
     const novoId = b.playerId === undefined ? id : b.playerId;
     if (!Number.isSafeInteger(novoId) || novoId <= 0) return bad(res, "playerId deve ser um inteiro positivo seguro");
     const mudouId = novoId !== id;
-    const tabelasId = ["skins", "equipped_skins", "playtime", "dc_orders", "play_orders", "dc_ledger", "roulette_progress", "roulette_spins", "quest_progress", "player_daily_activity", "player_server_daily"];
+    const tabelasId = ["skins", "equipped_skins", "playtime", "dc_orders", "play_orders", "dc_ledger", "manual_sales", "roulette_progress", "roulette_spins", "quest_progress", "player_daily_activity", "player_server_daily"];
     if (mudouId) {
       if (db.prepare(`SELECT 1 FROM accounts WHERE playerId = ?`).get(novoId) ||
           tabelasId.some((t) => db.prepare(`SELECT 1 FROM ${t} WHERE playerId = ? LIMIT 1`).get(novoId)) ||
@@ -1520,23 +1563,98 @@ function registrarRotasAdmin(app, deps) {
     if (upd.changes === 0) throw { status: 402, message: `Saldo ${currency} insuficiente no player ${playerId}` };
 
     const novo = db.prepare(`SELECT ${col} AS b FROM accounts WHERE playerId = ?`).get(playerId).b;
-    db.prepare(
+    const ins = db.prepare(
       `INSERT INTO dc_ledger (playerId, delta, balance, source, refId, currency, createdAt) VALUES (?, ?, ?, 'admin', ?, ?, ?)`,
     ).run(playerId, delta, novo, reason || null, currency, nowSeconds());
-    return novo;
+    return { balance: novo, ledgerId: Number(ins.lastInsertRowid) };
   }
 
+  // ── Venda manual (DC vendido por fora) ────────────────────────────────────
+  const METODOS_VENDA = ["pix", "dinheiro", "transferencia", "cartao", "cripto", "outro"];
+  const MAX_VENDA_CENTS = 10_000_000; // R$ 100.000,00: acima disso é quase certamente erro de digitação
+  // Valida os dados de venda vindos do painel. Retorna { priceCents, method, note } ou lança {status,message}.
+  function lerVenda(b) {
+    const priceCents = b.priceCents;
+    if (!Number.isSafeInteger(priceCents) || priceCents < 1 || priceCents > MAX_VENDA_CENTS) {
+      throw { status: 400, message: "Valor da venda inválido: informe um valor entre R$ 0,01 e R$ 100.000,00" };
+    }
+    const method = b.method == null || b.method === "" ? "pix" : String(b.method);
+    if (!METODOS_VENDA.includes(method)) throw { status: 400, message: `Método inválido (use: ${METODOS_VENDA.join(", ")})` };
+    const note = b.note == null ? null : String(b.note).trim().slice(0, 200) || null;
+    return { priceCents, method, note };
+  }
+  const upsertVenda = db.prepare(`
+    INSERT INTO manual_sales (ledgerId, playerId, amountDC, priceCents, method, note, createdAt)
+    VALUES (@ledgerId, @playerId, @amountDC, @priceCents, @method, @note, @createdAt)
+    ON CONFLICT(ledgerId) DO UPDATE SET priceCents = excluded.priceCents, method = excluded.method, note = excluded.note`);
+
   app.post(`${r}/coins/adjust`, adminAuth, wrap((req, res) => {
-    const { playerId, currency, delta, reason, allowNegative } = req.body || {};
+    const { playerId, currency, delta, reason, allowNegative, isSale } = req.body || {};
     const id = toInt(playerId, NaN);
     if (!Number.isInteger(id)) return bad(res, "playerId inválido");
     if (!["DC", "DS"].includes(currency)) return bad(res, "currency deve ser DC ou DS");
     if (!Number.isInteger(delta) || delta === 0) return bad(res, "delta deve ser inteiro diferente de zero");
+    if (isSale !== undefined && typeof isSale !== "boolean") return bad(res, "isSale deve ser booleano");
+    let venda = null;
+    if (isSale) {
+      if (currency !== "DC") return bad(res, "Só é possível registrar venda de DC");
+      if (delta <= 0) return bad(res, "Venda exige quantidade positiva de DC");
+      venda = lerVenda(req.body);
+    }
+    const motivo = (reason && String(reason).trim()) || (venda ? `venda manual (${venda.method})` : null);
 
-    const novo = db.transaction(() => ajustarSaldo(id, currency, delta, reason, !!allowNegative))();
-    if (currency === "DC" && delta > 0) onCredited?.(id, delta, novo, "admin");
-    audit(req, "coins.adjust", id, { currency, delta, reason });
-    res.json({ ok: true, playerId: id, currency, balance: novo });
+    const out = db.transaction(() => {
+      const a = ajustarSaldo(id, currency, delta, motivo, !!allowNegative && !venda);
+      let saleId = null;
+      if (venda) {
+        saleId = Number(upsertVenda.run({ ledgerId: a.ledgerId, playerId: id, amountDC: delta, ...venda, createdAt: nowSeconds() }).lastInsertRowid);
+      }
+      return { ...a, saleId };
+    })();
+    if (currency === "DC" && delta > 0) onCredited?.(id, delta, out.balance, "admin");
+    audit(req, venda ? "coins.sale" : "coins.adjust", id, { currency, delta, reason: motivo, ...(venda || {}) });
+    res.json({ ok: true, playerId: id, currency, balance: out.balance, ledgerId: out.ledgerId, saleId: out.saleId });
+  }));
+
+  // Marca (ou corrige) um crédito admin já existente como venda manual.
+  app.post(`${r}/coins/ledger/:id/sale`, adminAuth, wrap((req, res) => {
+    const lid = toInt(req.params.id, NaN);
+    if (!Number.isSafeInteger(lid)) return bad(res, "id do ledger inválido");
+    const l = db.prepare(`SELECT * FROM dc_ledger WHERE id = ?`).get(lid);
+    if (!l) return bad(res, "Movimentação não encontrada", 404);
+    if (l.source !== "admin" || (l.currency || "DC") !== "DC" || !(l.delta > 0)) {
+      return bad(res, "Só créditos de DC feitos pelo admin podem ser marcados como venda");
+    }
+    const venda = lerVenda(req.body || {});
+    upsertVenda.run({ ledgerId: lid, playerId: l.playerId, amountDC: l.delta, ...venda, createdAt: l.createdAt });
+    audit(req, "coins.markSale", l.playerId, { ledgerId: lid, amountDC: l.delta, ...venda });
+    res.json({ ok: true, sale: db.prepare(`SELECT * FROM manual_sales WHERE ledgerId = ?`).get(lid) });
+  }));
+
+  app.delete(`${r}/coins/ledger/:id/sale`, adminAuth, wrap((req, res) => {
+    const lid = toInt(req.params.id, NaN);
+    if (!Number.isSafeInteger(lid)) return bad(res, "id do ledger inválido");
+    const s = db.prepare(`SELECT * FROM manual_sales WHERE ledgerId = ?`).get(lid);
+    if (!s) return bad(res, "Esta movimentação não está marcada como venda", 404);
+    db.prepare(`DELETE FROM manual_sales WHERE ledgerId = ?`).run(lid);
+    audit(req, "coins.unmarkSale", s.playerId, { ledgerId: lid, priceCents: s.priceCents });
+    res.json({ ok: true });
+  }));
+
+  app.get(`${r}/coins/sales`, adminAuth, wrap((req, res) => {
+    const limit = Math.max(1, Math.min(500, toInt(req.query.limit, 100)));
+    const offset = Math.max(0, toInt(req.query.offset, 0));
+    const days = toInt(req.query.days, 0);
+    const where = [], params = [];
+    if (days > 0) { where.push("s.createdAt >= ?"); params.push(nowSeconds() - Math.min(3650, days) * 86400); }
+    if (req.query.playerId) { where.push("s.playerId = ?"); params.push(toInt(req.query.playerId, 0)); }
+    const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+    const rows = db.prepare(
+      `SELECT s.*, a.playerName FROM manual_sales s LEFT JOIN accounts a ON a.playerId = s.playerId
+       ${w} ORDER BY s.createdAt DESC, s.id DESC LIMIT ? OFFSET ?`,
+    ).all(...params, limit, offset);
+    const tot = db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(priceCents),0) cents, COALESCE(SUM(amountDC),0) dc FROM manual_sales s ${w}`).get(...params);
+    res.json({ ok: true, rows, total: tot.n, cents: tot.cents, dc: tot.dc, metodos: METODOS_VENDA });
   }));
 
   app.post(`${r}/coins/transfer`, adminAuth, wrap((req, res) => {
@@ -1548,8 +1666,8 @@ function registrarRotasAdmin(app, deps) {
 
     const motivo = reason || `transferência ${from} → ${to}`;
     const out = db.transaction(() => {
-      const a = ajustarSaldo(from, currency, -amount, motivo, false);
-      const b = ajustarSaldo(to, currency, amount, motivo, false);
+      const a = ajustarSaldo(from, currency, -amount, motivo, false).balance;
+      const b = ajustarSaldo(to, currency, amount, motivo, false).balance;
       return { from: a, to: b };
     })();
     if (currency === "DC") onCredited?.(to, amount, out.to, "admin");
@@ -1562,11 +1680,13 @@ function registrarRotasAdmin(app, deps) {
     const offset = Math.max(0, toInt(req.query.offset, 0));
     const where = [], params = [];
     if (req.query.playerId) { where.push("l.playerId = ?"); params.push(toInt(req.query.playerId, 0)); }
-    if (req.query.source) { where.push("l.source = ?"); params.push(req.query.source); }
+    if (req.query.source === "venda") where.push("EXISTS (SELECT 1 FROM manual_sales s2 WHERE s2.ledgerId = l.id)");
+    else if (req.query.source) { where.push("l.source = ?"); params.push(req.query.source); }
     if (req.query.currency) { where.push("l.currency = ?"); params.push(req.query.currency); }
     const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
     const rows = db.prepare(
-      `SELECT l.*, a.playerName FROM dc_ledger l LEFT JOIN accounts a ON a.playerId = l.playerId
+      `SELECT l.*, a.playerName, s.id saleId, s.priceCents saleCents, s.method saleMethod, s.note saleNote FROM dc_ledger l LEFT JOIN accounts a ON a.playerId = l.playerId
+       LEFT JOIN manual_sales s ON s.ledgerId = l.id
        ${w} ORDER BY l.id DESC LIMIT ? OFFSET ?`,
     ).all(...params, limit, offset);
     const total = db.prepare(`SELECT COUNT(*) c FROM dc_ledger l ${w}`).get(...params).c;
@@ -1787,7 +1907,15 @@ function registrarRotasAdmin(app, deps) {
     const skins = db.prepare(
       `SELECT skinId, COUNT(*) n FROM skins WHERE acquiredAt >= ? GROUP BY skinId ORDER BY n DESC LIMIT 20`,
     ).all(desde);
-    res.json({ ok: true, days, mp, play, porPacote, porPacotePlay, funil, metodos, skins });
+    const manual = db.prepare(
+      `SELECT date(createdAt, 'unixepoch') dia, COUNT(*) n, SUM(priceCents) cents, SUM(amountDC) dc
+       FROM manual_sales WHERE createdAt >= ? GROUP BY dia ORDER BY dia`,
+    ).all(desde);
+    const metodosManual = db.prepare(
+      `SELECT COALESCE(method,'?') metodo, COUNT(*) n, SUM(priceCents) cents FROM manual_sales
+       WHERE createdAt >= ? GROUP BY metodo ORDER BY cents DESC`,
+    ).all(desde);
+    res.json({ ok: true, days, mp, play, manual, porPacote, porPacotePlay, funil, metodos, metodosManual, skins });
   }));
 
   app.get(`${r}/reports/players`, adminAuth, wrap((req, res) => {
