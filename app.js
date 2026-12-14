@@ -2267,7 +2267,7 @@ const bwStore = new BattleWarsStore(authStore.db, {
     const joinToken = generateJoinToken();
     const expiresAt = nowSeconds() + config.tokenTTLSeconds;
     store.createJoinToken({ joinToken, serverId, playerId, accountId, playerName, clientBuildVersion, expiresAt });
-    return { ip: s.ip, port: s.port, playerId, joinToken, expiresAt };
+    return { serverId, ip: s.ip, port: s.port, playerId, joinToken, expiresAt };
   },
 });
 registrarRotasBattleWars(app, {
