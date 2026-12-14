@@ -940,6 +940,8 @@ class DataStore {
       ip: serverData.ip,
       port: serverData.port,
       serverType: serverData.serverType,
+      gameMode: serverData.gameMode || "survival",
+      teamLimit: serverData.teamLimit || null,
       region: serverData.region,
       maxPlayers: serverData.maxPlayers,
       playersOnline: serverData.playersOnline || 0,
@@ -1183,6 +1185,8 @@ function toPublicServer(server) {
     maxPlayers: server.maxPlayers,
     status: server.status,
     serverType: server.serverType,
+    gameMode: server.gameMode || "survival",
+    teamLimit: server.teamLimit ?? null,
     mapId: server.mapId ?? null,
     buildVersion: server.buildVersion,
     discordUrl: server.discordUrl ?? null,
@@ -2295,7 +2299,9 @@ app.post("/servers/register", serverAuth, (req, res) => {
     serverType,
     description,
     discordUrl,
-    wipeDate
+    wipeDate,
+    gameMode,
+    teamLimit
   } = req.body;
 
   const validation = validateRequired(
@@ -2339,6 +2345,17 @@ app.post("/servers/register", serverAuth, (req, res) => {
     });
   }
 
+  // Battle Wars (2026-12-13): campos opcionais. Servidores antigos não os enviam
+  // e continuam válidos (gameMode cai em "survival", teamLimit fica null).
+  const validGameModes = ["survival", "battlewars"];
+  if (gameMode != null && !validGameModes.includes(gameMode)) {
+    return res.status(400).json({ ok: false, error: `gameMode must be one of: ${validGameModes.join(", ")}` });
+  }
+  const validTeamLimits = ["solo", "duo", "squad", "unlimited"];
+  if (teamLimit != null && !validTeamLimits.includes(teamLimit)) {
+    return res.status(400).json({ ok: false, error: `teamLimit must be one of: ${validTeamLimits.join(", ")}` });
+  }
+
   const serverData = {
     serverId,
     name,
@@ -2352,7 +2369,9 @@ app.post("/servers/register", serverAuth, (req, res) => {
     serverType,
     description,
     discordUrl,
-    wipeDate
+    wipeDate,
+    gameMode: gameMode || "survival",
+    teamLimit: teamLimit || null
   };
 
   store.registerServer(serverData);
