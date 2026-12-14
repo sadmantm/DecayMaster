@@ -2249,6 +2249,32 @@ const rankingStore = new RankingStore(authStore.db, {
 });
 registrarRotasRanking(app, { logger, rankingStore, serverAuth, jwtAuth, rateLimiter, servidorConta: servidorGanhaXp });
 
+// Battle Wars: fila, reserva nas centrais de salas, resultado e classificação (battlewars.js).
+const { BattleWarsStore, registrarRotasBattleWars } = require("./battlewars");
+const bwStore = new BattleWarsStore(authStore.db, {
+  logger,
+  config: config.battleWars,
+  isBanned: (playerId) => !!banStore.isPlayerBanned(playerId),
+  servidor: (serverId) => {
+    const s = store.getServer(serverId);
+    if (!s || nowSeconds() - s.lastHeartbeatAt > config.heartbeatTTLSeconds) return null;
+    return s;
+  },
+  emitirJoin: ({ serverId, accountId, playerName, clientBuildVersion }) => {
+    const s = store.getServer(serverId);
+    if (!s) throw new Error(`central ${serverId} sumiu`);
+    const playerId = generateGuid();
+    const joinToken = generateJoinToken();
+    const expiresAt = nowSeconds() + config.tokenTTLSeconds;
+    store.createJoinToken({ joinToken, serverId, playerId, accountId, playerName, clientBuildVersion, expiresAt });
+    return { ip: s.ip, port: s.port, playerId, joinToken, expiresAt };
+  },
+});
+registrarRotasBattleWars(app, {
+  logger, bwStore, serverAuth, jwtAuth, rateLimiter,
+  allowedClientBuilds: () => config.allowedClientBuilds,
+});
+
 // Denúncias de jogadores (tela de morte → servidor de partida → master).
 const { PlayerReportStore, registrarRotasDenuncias } = require("./player-reports");
 const reportStore = new PlayerReportStore(authStore.db, { logger });
@@ -2484,6 +2510,10 @@ app.post("/join", rateLimiter.middleware(), jwtAuth, (req, res) => {
   const server = store.getServer(serverId);
   if (!server) {
     return res.status(409).json({ ok: false, error: "Server not available", details: "Server not found or offline" });
+  }
+  // Battle Wars só entra pela fila (/bw/fila/*): a central recusa quem não tem partida.
+  if (server.gameMode === "battlewars") {
+    return res.status(409).json({ ok: false, error: "Server not available", details: "Battle Wars usa matchmaking" });
   }
 
   const now = nowSeconds();
